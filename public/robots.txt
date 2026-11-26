@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://goldensolution.co.id/sitemap.xml
+
