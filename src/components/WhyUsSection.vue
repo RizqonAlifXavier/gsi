@@ -1,64 +1,50 @@
 <script setup lang="ts">
 const reasons = [
   {
-    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-    title: 'Produk 100% Original & Bergaransi',
-    desc: 'Kami adalah authorized partner & integrator resmi merek terkemuka dunia seperti Siqura, Genetec, Lenel, Reconyx, Bushnell, Stonkam, dan lainnya dengan jaminan garansi resmi.',
+    icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    title: 'Perangkat resmi dan bergaransi',
+    desc: 'Pengadaan langsung untuk brand Siqura, Genetec, Lenel, Reconyx, Bushnell, Stonkam, serta perlengkapan pendukung asli.',
   },
   {
-    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-    title: 'Teknisi Tersertifikasi & Berpengalaman',
-    desc: 'Pemasangan ditangani langsung oleh engineer & teknisi ahli bersertifikat resmi dengan standar kerapian instalasi kabel conduit terbaik.',
+    icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    title: 'Teknisi internal berpengalaman',
+    desc: 'Pemasangan di lapangan ditangani oleh tim yang memahami kelistrikan arus lemah, jaringan IP, dan struktur bangunan.',
   },
   {
-    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-    title: 'Layanan Darurat & Support 24/7',
-    desc: 'Bantuan teknis dan troubleshooting darurat siap melayani kapan saja saat terjadi kendala pada sistem pengawasan Anda.',
+    icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    title: 'Dukungan teknis berkelanjutan',
+    desc: 'Saat perlu penyesuaian sudut kamera, pindah perangkat, atau pengecekan error, tim support dapat langsung dihubungi.',
   },
   {
-    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
-    title: 'Harga Bersaing & Transparansi RAB',
-    desc: 'Penawaran harga terbaik langsung distributor tanpa biaya terselubung, lengkap dengan Rencana Anggaran Biaya (RAB) resmi.',
+    icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>',
+    title: 'RAB jelas sebelum pekerjaan',
+    desc: 'Rincian harga unit, panjang kabel, dan biaya instalasi disepakati di awal tanpa tambahan mendadak di akhir proyek.',
   },
 ]
 </script>
 
 <template>
-  <section class="why-us" aria-label="Keunggulan PT Golden Solution Indonesia">
-    <div class="container">
-      <div class="why-us-grid">
-        <div class="why-us-content">
-          <span class="section-label">Mengapa Memilih Kami</span>
-          <h2>
-            Investasi Keamanan Jangka Panjang yang
-            <span class="text-gold">Pasti & Bebas Khawatir</span>
-          </h2>
-          <p class="why-desc">
-            Keamanan bukan sekadar memasang kamera atau kunci pintu. Di <strong>PT Golden Solution Indonesia</strong>, kami mengintegrasikan teknologi terkini dengan instalasi profesional untuk memberikan rasa aman seutuhnya bagi aset berharga Anda.
-          </p>
-
-          <div class="cert-proof">
-            <div class="proof-number">
-              <strong>99.8%</strong>
-              <span>Tingkat Kepuasan Klien</span>
-            </div>
-            <div class="proof-divider"></div>
-            <div class="proof-number">
-              <strong>100%</strong>
-              <span>Garansi Original Produk</span>
-            </div>
-          </div>
+  <section class="section-block why-us" aria-label="Keunggulan PT Golden Solution Indonesia">
+    <div class="container why-us-grid">
+      <div class="why-us-copy">
+        <div class="why-kicker">
+          <span class="sig-dot" aria-hidden="true"></span>
+          <span>Standar pengerjaan</span>
         </div>
+        <h2>Dirancang agar sistem tetap stabil setelah serah terima</h2>
+        <p class="why-desc">
+          Keandalan CCTV, access control, maupun fire alarm bergantung pada kecocokan perangkat dan kerapian instalasi kabel di lapangan. Itu sebabnya kami mendampingi mulai dari pemilihan unit hingga perawatan berkala.
+        </p>
+      </div>
 
-        <div class="reasons-grid">
-          <div v-for="(reason, i) in reasons" :key="i" class="reason-card">
-            <div class="reason-icon" v-html="reason.icon"></div>
-            <div class="reason-text">
-              <h3>{{ reason.title }}</h3>
-              <p>{{ reason.desc }}</p>
-            </div>
-          </div>
-        </div>
+      <div class="reasons-grid">
+        <article v-for="reason in reasons" :key="reason.title" class="reason-card">
+          <span class="reason-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" v-html="reason.icon"></svg>
+          </span>
+          <h3>{{ reason.title }}</h3>
+          <p>{{ reason.desc }}</p>
+        </article>
       </div>
     </div>
   </section>
@@ -66,137 +52,96 @@ const reasons = [
 
 <style scoped>
 .why-us {
-  padding: var(--section-padding);
-  background: linear-gradient(135deg, var(--gsi-navy) 0%, var(--gsi-navy-mid) 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.why-us::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(212, 168, 67, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-  pointer-events: none;
+  background: var(--dark-page);
+  color: var(--dark-text-primary);
+  border-top: 1px solid var(--gold-hairline-dark);
+  border-bottom: 1px solid var(--gold-hairline-dark);
 }
 
 .why-us-grid {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 60px;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.why-kicker {
+  display: inline-flex;
   align-items: center;
-  position: relative;
-  z-index: 1;
+  gap: var(--space-2);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--gold-on-dark);
+  margin-bottom: var(--space-3);
 }
 
-.why-us-content .section-label {
-  text-align: left;
-  display: block;
+.why-kicker .sig-dot {
+  background: var(--gold-on-dark);
 }
 
-.why-us-content h2 {
-  color: var(--gsi-white);
-  margin-bottom: 20px;
-  line-height: 1.3;
-}
-
-.text-gold {
-  color: var(--gsi-gold);
+.why-us-copy h2 {
+  color: var(--dark-text-primary);
+  margin-bottom: var(--space-4);
 }
 
 .why-desc {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 1.02rem;
-  line-height: 1.8;
-  margin-bottom: 32px;
-}
-
-.why-desc strong {
-  color: var(--gsi-white);
-}
-
-.cert-proof {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 20px 24px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(212, 168, 67, 0.25);
-  border-radius: var(--radius-md);
-  max-width: 420px;
-}
-
-.proof-number strong {
-  display: block;
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--gsi-gold);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-
-.proof-number span {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.proof-divider {
-  width: 1px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.15);
+  color: var(--dark-text-secondary);
+  font-size: 16px;
 }
 
 .reasons-grid {
   display: grid;
-  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
 }
 
 .reason-card {
-  display: flex;
-  gap: 18px;
-  padding: 22px 24px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-normal);
+  background: var(--dark-card);
+  border: 1px solid var(--dark-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: inset 0 1px 0 rgba(212, 178, 106, 0.08);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .reason-card:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(212, 168, 67, 0.35);
-  transform: translateX(4px);
+  border-color: var(--gold-hairline-dark);
 }
 
 .reason-icon {
-  width: 50px;
-  height: 50px;
-  background: rgba(212, 168, 67, 0.12);
-  border-radius: var(--radius-sm);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--gsi-gold);
+  justify-content: flex-start;
+  width: 24px;
+  height: 24px;
+  color: var(--gold-on-dark);
+  margin-bottom: var(--space-3);
 }
 
-.reason-text h3 {
-  color: var(--gsi-white);
-  font-size: 1.05rem;
-  margin-bottom: 6px;
+.reason-card h3 {
+  color: var(--dark-text-primary);
+  font-size: 16px;
+  margin-bottom: var(--space-2);
 }
 
-.reason-text p {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.88rem;
-  line-height: 1.65;
+.reason-card p {
+  color: var(--dark-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
   margin: 0;
 }
 
-@media (max-width: 968px) {
+@media (max-width: 960px) {
   .why-us-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 600px) {
+  .reasons-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

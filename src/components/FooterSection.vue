@@ -2,22 +2,22 @@
 const currentYear = new Date().getFullYear()
 
 const services = [
-  { name: 'Kamera CCTV & AI Surveillance', href: '#layanan' },
-  { name: 'Access Control & Time Attendance', href: '#layanan' },
+  { name: 'Kamera CCTV & Pengawasan', href: '#layanan' },
   { name: 'Smart Digital Door Lock', href: '#layanan' },
-  { name: 'Fire Alarm System & Smoke Detector', href: '#layanan' },
-  { name: 'Jasa Instalasi & Kontrak Perawatan', href: '#layanan' },
-  { name: 'Intercom & Video Doorphone', href: '#layanan' },
+  { name: 'Access Control Pintu', href: '#layanan' },
+  { name: 'Fire Alarm System', href: '#layanan' },
+  { name: 'Kamera Industri & Armada', href: '#layanan' },
+  { name: 'Jasa Instalasi & Maintenance', href: '#layanan' },
 ]
 
 const quickLinks = [
   { name: 'Beranda', href: '#beranda' },
-  { name: 'Tentang Kami', href: '#tentang' },
-  { name: 'Solusi Layanan', href: '#layanan' },
-  { name: 'Katalog Produk Resmi', href: '#produk' },
-  { name: 'Testimoni Klien', href: '#testimoni' },
-  { name: 'Tanya Jawab (FAQ)', href: '#faq' },
-  { name: 'Hubungi & Survey Gratis', href: '#kontak' },
+  { name: 'Layanan', href: '#layanan' },
+  { name: 'Cara kerja', href: '#tentang' },
+  { name: 'Katalog produk', href: '#produk' },
+  { name: 'Sektor penerapan', href: '#penerapan' },
+  { name: 'Tanya jawab', href: '#faq' },
+  { name: 'Kontak', href: '#kontak' },
 ]
 </script>
 
@@ -27,37 +27,21 @@ const quickLinks = [
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#beranda" class="footer-logo" title="PT Golden Solution Indonesia">
-            <div class="logo-icon-footer">
-              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <rect width="36" height="36" rx="8" fill="url(#ft-logo-grad)"/>
-                <path d="M18 7L9 11V17C9 22.5 12.8 27.6 18 29C23.2 27.6 27 22.5 27 17V11L18 7Z" stroke="#0A1628" stroke-width="2.5" fill="none"/>
-                <path d="M15 17.5L17.5 20L21.5 15" stroke="#0A1628" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <defs>
-                  <linearGradient id="ft-logo-grad" x1="0" y1="0" x2="36" y2="36">
-                    <stop offset="0%" stop-color="#FDE68A"/>
-                    <stop offset="100%" stop-color="#B8922F"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <div>
-              <strong>GOLDEN SOLUTION</strong>
-              <span>INDONESIA</span>
-            </div>
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="6" fill="#1a1e28"/>
+              <path d="M14 6L8 8.7V13.6C8 17.8 10.6 21.5 14 22.8C17.4 21.5 20 17.8 20 13.6V8.7L14 6Z" stroke="#D4B26A" stroke-width="1.5"/>
+              <circle cx="14" cy="14" r="2.2" fill="#C69C43"/>
+            </svg>
+            <span class="footer-wordmark">PT Golden Solution Indonesia</span>
           </a>
 
           <p class="footer-desc">
-            <strong>PT Golden Solution Indonesia</strong> adalah perusahaan resmi penyedia produk dan jasa instalasi sistem keamanan terpadu (CCTV, Access Control, Smart Lock, Fire Alarm) dengan standar kualitas tinggi dan jaminan garansi resmi.
+            Penyedia perangkat resmi dan jasa pemasangan sistem keamanan fisik untuk rumah, kantor, gudang, hingga kawasan industri dan armada di Indonesia.
           </p>
-
-          <div class="security-cert-badges">
-            <span class="cert-pill">✓ Garansi Resmi Distributor</span>
-            <span class="cert-pill">✓ Teknisi Bersertifikat</span>
-          </div>
         </div>
 
         <div class="footer-col">
-          <h4>Navigasi Halaman</h4>
+          <h4>Navigasi</h4>
           <ul>
             <li v-for="link in quickLinks" :key="link.name">
               <a :href="link.href">{{ link.name }}</a>
@@ -66,7 +50,7 @@ const quickLinks = [
         </div>
 
         <div class="footer-col">
-          <h4>Produk & Layanan</h4>
+          <h4>Layanan</h4>
           <ul>
             <li v-for="service in services" :key="service.name">
               <a :href="service.href">{{ service.name }}</a>
@@ -75,33 +59,35 @@ const quickLinks = [
         </div>
 
         <div class="footer-col">
-          <h4>Kontak & Kantor</h4>
+          <h4>Kontak resmi</h4>
           <ul class="contact-list">
             <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Jl. Jend. Sudirman Kav. 25, Jakarta Pusat, DKI Jakarta 10220</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
-              <a href="tel:+6281234567890" class="tel-link">+62 812-3456-7890</a>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <div>
-                <a href="mailto:sales@gsindonesia.com" class="mail-link">sales@gsindonesia.com</a><br>
-                <a href="mailto:sales1@gsindonesia.com" class="mail-link">sales1@gsindonesia.com</a>
+              <span class="icon-col" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <div class="mail-group">
+                <a href="mailto:sales@gsindonesia.com">sales@gsindonesia.com</a>
+                <a href="mailto:sales1@gsindonesia.com">sales1@gsindonesia.com</a>
               </div>
             </li>
             <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>Senin - Sabtu: 08:00 - 17:00 WIB<br><small style="color: #4ADE80;">(Emergency Support 24/7)</small></span>
+              <span class="icon-col" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+              </span>
+              <a href="tel:+6281234567890" class="tabular">+62 812-3456-7890</a>
+            </li>
+            <li>
+              <span class="icon-col" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span>Jakarta &amp; seluruh Indonesia</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; {{ currentYear }} <strong>PT Golden Solution Indonesia</strong>. All rights reserved. Solusi & Instalasi CCTV, Access Door Lock, dan Fire Alarm Terpercaya di Indonesia.</p>
+        <p>&copy; {{ currentYear }} PT Golden Solution Indonesia</p>
       </div>
     </div>
   </footer>
@@ -109,148 +95,102 @@ const quickLinks = [
 
 <style scoped>
 .footer {
-  background: var(--gsi-navy);
-  padding: 80px 0 0;
-  border-top: 1px solid rgba(212, 168, 67, 0.2);
+  background: var(--dark-deep);
+  color: var(--dark-text-primary);
+  padding: var(--space-16) 0 0;
+  border-top: 1px solid var(--gold-hairline-dark);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1.1fr 1.2fr;
-  gap: 40px;
-  padding-bottom: 50px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  grid-template-columns: 1.4fr 0.85fr 1.1fr 1.15fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--dark-hairline);
 }
 
 .footer-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  text-decoration: none;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
-.footer-logo strong {
-  display: block;
-  color: var(--gsi-white);
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-
-.footer-logo span {
-  font-size: 0.65rem;
-  color: var(--gsi-gold);
-  letter-spacing: 2px;
+.footer-wordmark {
+  font-size: 16px;
+  line-height: 1;
   font-weight: 600;
+  color: var(--dark-text-primary);
 }
 
 .footer-desc {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.88rem;
-  line-height: 1.75;
-  margin-bottom: 20px;
-}
-
-.footer-desc strong {
-  color: var(--gsi-white);
-}
-
-.security-cert-badges {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cert-pill {
-  font-size: 0.78rem;
-  color: var(--gsi-gold-light);
-  font-weight: 500;
+  color: var(--dark-text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 32ch;
 }
 
 .footer-col h4 {
-  color: var(--gsi-white);
-  font-size: 0.98rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  position: relative;
-  padding-bottom: 8px;
-}
-
-.footer-col h4::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 28px;
-  height: 2px;
-  background: var(--gsi-gold);
+  color: var(--dark-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: var(--space-4);
 }
 
 .footer-col ul li {
-  margin-bottom: 11px;
+  margin-bottom: var(--space-2);
 }
 
 .footer-col ul li a {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.88rem;
-  transition: all var(--transition-fast);
-  text-decoration: none;
+  color: var(--dark-text-secondary);
+  font-size: 14px;
 }
 
 .footer-col ul li a:hover {
-  color: var(--gsi-gold);
-  padding-left: 4px;
+  color: var(--gold-on-dark);
+  text-decoration: underline;
 }
 
 .contact-list li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.86rem;
-  line-height: 1.6;
+  gap: var(--space-2);
+  color: var(--dark-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
 }
 
-.contact-list svg {
+.icon-col {
+  width: 18px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--gold-on-dark);
   flex-shrink: 0;
-  margin-top: 3px;
 }
 
-.tel-link,
-.mail-link {
-  color: rgba(255, 255, 255, 0.85) !important;
-  font-weight: 500;
-}
-
-.tel-link:hover,
-.mail-link:hover {
-  color: var(--gsi-gold) !important;
+.mail-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .footer-bottom {
-  padding: 24px 0;
-  text-align: center;
+  padding: var(--space-5) 0;
 }
 
 .footer-bottom p {
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 0.82rem;
-  line-height: 1.6;
+  color: var(--dark-text-muted);
+  font-size: 13px;
 }
 
-.footer-bottom strong {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-@media (max-width: 1024px) {
+@media (max-width: 960px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 36px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 580px) {
   .footer-grid {
     grid-template-columns: 1fr;
   }

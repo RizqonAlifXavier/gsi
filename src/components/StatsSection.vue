@@ -1,66 +1,36 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-
-const stats = [
-  { value: 500, suffix: '+', label: 'Proyek Selesai' },
-  { value: 1200, suffix: '+', label: 'Unit Terpasang' },
-  { value: 50, suffix: '+', label: 'Klien Korporat' },
-  { value: 10, suffix: '+', label: 'Tahun Pengalaman' },
+const standards = [
+  {
+    code: '01',
+    title: 'Survey lokasi',
+    detail: 'Penjadwalan cek lapangan sebelum pembelian agar jumlah dan sudut titik tepat guna',
+  },
+  {
+    code: '02',
+    title: 'Unit jalur resmi',
+    detail: 'Perangkat asli dengan garansi distributor dan dukungan suku cadang resmi',
+  },
+  {
+    code: '03',
+    title: 'Instalasi terstruktur',
+    detail: 'Pemasangan kabel terlindung pipa conduit dan penamaan tiap jalur secara rapi',
+  },
+  {
+    code: '04',
+    title: 'Dukungan purna jual',
+    detail: 'Pendampingan setting aplikasi, pengecekan kendala, dan opsi perawatan berkala',
+  },
 ]
-
-const animatedValues = ref(stats.map(() => 0))
-const sectionRef = ref<HTMLElement | null>(null)
-let animated = false
-
-function animateCounters() {
-  if (animated) return
-  animated = true
-
-  stats.forEach((stat, index) => {
-    const duration = 2000
-    const steps = 60
-    const increment = stat.value / steps
-    let current = 0
-    const interval = setInterval(() => {
-      current += increment
-      if (current >= stat.value) {
-        animatedValues.value[index] = stat.value
-        clearInterval(interval)
-      } else {
-        animatedValues.value[index] = Math.floor(current)
-      }
-    }, duration / steps)
-  })
-}
-
-onMounted(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounters()
-          observer.disconnect()
-        }
-      })
-    },
-    { threshold: 0.3 }
-  )
-
-  if (sectionRef.value) {
-    observer.observe(sectionRef.value)
-  }
-})
 </script>
 
 <template>
-  <section ref="sectionRef" class="stats">
+  <section class="standards" aria-label="Standar layanan PT Golden Solution Indonesia">
     <div class="container">
-      <div class="stats-grid">
-        <div v-for="(stat, i) in stats" :key="i" class="stat-item">
-          <div class="stat-value">
-            {{ animatedValues[i] }}<span class="stat-suffix">{{ stat.suffix }}</span>
-          </div>
-          <div class="stat-label">{{ stat.label }}</div>
+      <div class="standards-grid">
+        <div v-for="item in standards" :key="item.code" class="standard-item">
+          <span class="mono-meta">{{ item.code }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.detail }}</p>
         </div>
       </div>
     </div>
@@ -68,43 +38,53 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.stats {
-  padding: 80px 0;
-  background: var(--gsi-white);
-  border-top: 1px solid var(--gsi-gray-100);
-  border-bottom: 1px solid var(--gsi-gray-100);
+.standards {
+  padding: var(--space-12) 0;
+  background: var(--bg-page);
 }
 
-.stats-grid {
+.standards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
-  text-align: center;
+  gap: var(--space-5);
 }
 
-.stat-value {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  color: var(--gsi-navy);
-  line-height: 1;
-  margin-bottom: 8px;
+.standard-item {
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
 }
 
-.stat-suffix {
-  color: var(--gsi-gold);
+.standard-item .mono-meta {
+  display: inline-block;
+  color: var(--gold-ink);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--gold-fill);
+  margin-bottom: var(--space-3);
 }
 
-.stat-label {
-  font-size: 0.9rem;
-  color: var(--gsi-gray-500);
-  font-weight: 500;
+.standard-item h3 {
+  font-size: 16px;
+  margin-bottom: var(--space-2);
 }
 
-@media (max-width: 768px) {
-  .stats-grid {
+.standard-item p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .standards-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .standards-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>
-

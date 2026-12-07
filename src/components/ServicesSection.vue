@@ -1,133 +1,176 @@
 <script setup lang="ts">
-const services = [
+import { ref, computed } from 'vue'
+
+interface ServiceItem {
+  id: string
+  segment: 'residential' | 'office' | 'industrial'
+  segmentLabel: string
+  title: string
+  desc: string
+  highlights: string[]
+  iconPath: string
+}
+
+const activeSegment = ref<'all' | 'residential' | 'office' | 'industrial'>('all')
+
+const segments = [
+  { id: 'all', label: 'Semua layanan' },
+  { id: 'residential', label: 'Rumah & ruko' },
+  { id: 'office', label: 'Kantor & gedung' },
+  { id: 'industrial', label: 'Pabrik & armada' },
+] as const
+
+const services: ServiceItem[] = [
   {
-    image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&auto=format&fit=crop&q=80',
-    tag: 'Populer & Esensial',
-    title: 'CCTV & Surveillance System',
-    desc: 'Pengadaan dan instalasi kamera CCTV analog & IP Camera resolusi tinggi (2MP hingga 4K UHD) dengan AI Smart Detection, inframerah night vision warna, dan pemantauan live dari ponsel.',
-    features: [
-      'Kamera Dome & Bullet Outdoor/Indoor',
-      'NVR / DVR Storage Kapasitas Besar',
-      'Aplikasi Live Streaming iOS & Android',
-      'AI Human & Vehicle Motion Detection'
+    id: 'cctv',
+    segment: 'residential',
+    segmentLabel: 'Rumah, ruko & kantor',
+    title: 'Kamera CCTV & pengawasan',
+    desc: 'Pantau rumah, toko, dan area usaha dengan rekaman jelas siang maupun malam langsung melalui ponsel.',
+    highlights: [
+      'Kamera indoor, outdoor, dan putar 360 derajat',
+      'Rekaman tersimpan rapi di NVR atau DVR',
+      'Akses pantauan jarak jauh di Android dan iOS',
     ],
-    linkText: 'Konsultasi CCTV'
+    iconPath: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
   },
   {
-    image: 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=600&auto=format&fit=crop&q=80',
-    tag: 'Akses Kantor & Pabrik',
-    title: 'Access Control & Time Attendance',
-    desc: 'Sistem pembatasan akses pintu masuk gedung dan integrasi mesin absensi digital karyawan dengan teknologi sensor biometrik sidik jari, kartu proximity RFID, dan pengenalan wajah pintar.',
-    features: [
-      'Face Recognition Terminal (Anti-Mask)',
-      'Fingerprint Scanner Presisi Tinggi',
-      'Kartu Mifare / RFID Proximity Card',
-      'Laporan Presensi Otomatis & Terpusat'
+    id: 'doorlock',
+    segment: 'residential',
+    segmentLabel: 'Rumah & apartemen',
+    title: 'Smart digital door lock',
+    desc: 'Pengunci pintu digital tanpa anak kunci konvensional untuk hunian, apartemen, dan ruang pimpinan.',
+    highlights: [
+      'Pembukaan via sidik jari, PIN, kartu, dan kunci mekanis',
+      'Mengunci otomatis saat daun pintu tertutup rapat',
+      'Alarm peringatan ketika terjadi upaya buka paksa',
     ],
-    linkText: 'Pilih Sistem Access'
+    iconPath: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   },
   {
-    image: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=600&auto=format&fit=crop&q=80',
-    tag: 'Modern & Estetik',
-    title: 'Smart Digital Door Lock',
-    desc: 'Ganti kunci pintu konvensional Anda dengan smart lock otomatis berteknologi tinggi untuk rumah tinggal, villa, apartemen, dan ruang direksi dengan 5 metode pembukaan pintu terpercaya.',
-    features: [
-      'Akses Sidik Jari & Kode PIN Rahasia',
-      'Koneksi Aplikasi WiFi & Remote Unlock',
-      'Fitur Auto-Lock & Alarm Anti-Bongkar',
-      'Baterai Awet & Port Darurat USB'
+    id: 'access',
+    segment: 'office',
+    segmentLabel: 'Kantor & gedung',
+    title: 'Access control & pintu akses',
+    desc: 'Pengaturan hak masuk ruangan dan integrasi pintu gedung dengan sistem enterprise LenelS2 dan Genetec.',
+    highlights: [
+      'Mendukung kartu RFID, biometrik, dan akses mobile',
+      'Terhubung ke kontrol lift serta gerbang lobi',
+      'Catatan riwayat keluar-masuk tercatat per pengguna',
     ],
-    linkText: 'Lihat Koleksi Door Lock'
+    iconPath: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0M2 9.5h20"/>',
   },
   {
-    image: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&auto=format&fit=crop&q=80',
-    tag: 'Standar Keselamatan Gedung',
-    title: 'Fire Alarm & Safety System',
-    desc: 'Proteksi dini terhadap bahaya kebakaran dengan instalasi sistem alarm pemadam api konvensional dan addressable yang sensitif mendeteksi asap, kenaikan suhu panas, dan kobaran api.',
-    features: [
-      'Smoke & Heat Detector Sensitif',
-      'Master Control Fire Alarm (MCFA)',
-      'Manual Call Point & Bell Strobe',
-      'Sertifikasi Kelayakan Damkar Gedung'
+    id: 'fire',
+    segment: 'office',
+    segmentLabel: 'Gedung & gudang',
+    title: 'Fire alarm & deteksi dini',
+    desc: 'Deteksi awal asap dan kenaikan suhu tidak wajar agar langkah penanganan darurat segera berjalan.',
+    highlights: [
+      'Sensor asap dan sensor panas sesuai tipe ruangan',
+      'Panel kontrol zonasi dengan indikator alarm jelas',
+      'Dirancang mengikuti standar keselamatan gedung',
     ],
-    linkText: 'Pasang Fire Alarm'
+    iconPath: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
   },
   {
-    image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&auto=format&fit=crop&q=80',
-    tag: 'Teknisi Tersertifikasi',
-    title: 'Jasa Instalasi & Maintenance',
-    desc: 'Layanan pemasangan kabel data UTP, instalasi conduit pipa pelindung, setting konfigurasi jaringan keamanan, serta kontrak perawatan berkala (maintenance) pencegahan kerusakan sistem.',
-    features: [
-      'Pemasangan Rapi Sesuai SOP Standar',
-      'Kabel Berkualitas Tinggi Tahan Cuaca',
-      'Troubleshooting Cepat Siap 24/7',
-      'Garansi Jasa Pemasangan Resmi'
+    id: 'installation',
+    segment: 'industrial',
+    segmentLabel: 'Layanan teknisi',
+    title: 'Jasa instalasi & perawatan',
+    desc: 'Pemasangan kabel terstruktur, konfigurasi jaringan keamanan, serta pengecekan berkala oleh teknisi kami.',
+    highlights: [
+      'Survey titik pemasangan sebelum pengadaan dimulai',
+      'Kabel terlindung pipa conduit agar aman dan tahan lama',
+      'Pendampingan purna jual dan perbaikan perangkat',
     ],
-    linkText: 'Panggil Teknisi'
+    iconPath: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
   },
   {
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=80',
-    tag: 'Komunikasi Aman',
-    title: 'Intercom & Video Doorphone',
-    desc: 'Sistem komunikasi visual 2 arah untuk menyaring tamu sebelum membuka pintu pagar atau lobby gedung. Dilengkapi kamera sudut lebar, audio jernih, dan integrasi relay pembuka pintu pagar otomatis.',
-    features: [
-      'Layar Monitor Indoor Touchscreen HD',
-      'Kamera Outdoor Anti Air (IP65)',
-      'Terhubung ke Smartphone via Cloud',
-      'Kompatibel Pagar & Barrier Gate'
+    id: 'fleet-perimeter',
+    segment: 'industrial',
+    segmentLabel: 'Pabrik, tambang & armada',
+    title: 'Kamera industri & kendaraan',
+    desc: 'Solusi kamera tahan ledakan, kamera perimeter tanpa listrik tetap, serta sistem kamera 360 derajat kendaraan.',
+    highlights: [
+      'Kamera industri Siqura dan kamera taktis Reconyx/Bushnell',
+      'Kamera 360 derajat dan MDVR armada dari Stonkam',
+      'Tersedia kamera baca plat nomor untuk akses gerbang',
     ],
-    linkText: 'Konsultasi Intercom'
-  }
+    iconPath: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+  },
 ]
+
+const filteredServices = computed(() => {
+  if (activeSegment.value === 'all') return services
+  return services.filter(s => s.segment === activeSegment.value)
+})
 </script>
 
 <template>
-  <section id="layanan" class="services" aria-label="Layanan Sistem Keamanan PT Golden Solution Indonesia">
+  <section id="layanan" class="section-block services" aria-label="Layanan PT Golden Solution Indonesia">
     <div class="container">
-      <div class="section-heading">
-        <span class="section-label">Layanan Profesional</span>
-        <h2>
-          Solusi Keamanan Terlengkap untuk
-          <span class="text-gold">Segala Skala Properti</span>
-        </h2>
-        <p>
-          Mulai dari residensial, ruko, perkantoran, perbankan, pergudangan, hingga kawasan industri manufaktur berskala besar.
-        </p>
+      <div class="services-top">
+        <div class="section-header">
+          <div class="section-kicker">
+            <span class="sig-dot" aria-hidden="true"></span>
+            <span>Layanan dan sistem</span>
+          </div>
+          <h2>Solusi keamanan sesuai kebutuhan lokasi</h2>
+          <p>
+            Pilih kelompok lokasi di bawah untuk melihat sistem dan jasa pemasangan yang paling relevan
+          </p>
+        </div>
+
+        <div class="segment-filter" role="group" aria-label="Filter layanan menurut lokasi">
+          <button
+            v-for="seg in segments"
+            :key="seg.id"
+            type="button"
+            class="segment-btn"
+            :class="{ active: activeSegment === seg.id }"
+            :aria-pressed="activeSegment === seg.id"
+            @click="activeSegment = seg.id"
+          >
+            {{ seg.label }}
+          </button>
+        </div>
       </div>
 
       <div class="services-grid">
         <article
-          v-for="(service, i) in services"
-          :key="i"
+          v-for="service in filteredServices"
+          :key="service.id"
           class="service-card"
         >
-          <div class="service-media">
-            <img
-              :src="service.image"
-              :alt="'Layanan ' + service.title + ' - PT Golden Solution Indonesia'"
-              class="service-img"
-              loading="lazy"
-              decoding="async"
-              width="360"
-              height="220"
-            />
-            <div class="media-tag">{{ service.tag }}</div>
+          <div class="service-head">
+            <span class="icon-frame" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" v-html="service.iconPath"></svg>
+            </span>
+            <span class="mono-meta">{{ service.segmentLabel }}</span>
           </div>
 
-          <div class="service-body">
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.desc }}</p>
+          <h3>{{ service.title }}</h3>
+          <p class="service-desc">{{ service.desc }}</p>
 
-            <ul class="service-features" aria-label="Fitur Unggulan">
-              <li v-for="feature in service.features" :key="feature">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D4A843" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>{{ feature }}</span>
-              </li>
-            </ul>
+          <ul class="service-highlights">
+            <li v-for="item in service.highlights" :key="item">
+              <span class="check-box" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
 
-            <a href="#kontak" class="service-cta">
-              {{ service.linkText }}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          <div class="service-foot">
+            <a href="#kontak" class="service-link">
+              <span>Konsultasikan layanan ini</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
             </a>
           </div>
         </article>
@@ -138,132 +181,151 @@ const services = [
 
 <style scoped>
 .services {
-  padding: var(--section-padding);
-  background: var(--gsi-white);
+  background: var(--bg-card);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.text-gold {
-  color: var(--gsi-gold);
+.services-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-10);
+}
+
+.services-top .section-header {
+  margin-bottom: 0;
+}
+
+.segment-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.segment-btn {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.segment-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-raised);
+}
+
+.segment-btn.active {
+  background: var(--text-primary);
+  border-color: var(--gold-fill-border);
+  color: var(--bg-card);
+  box-shadow: inset 0 -2px 0 var(--gold-fill);
 }
 
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: var(--space-6);
 }
 
 .service-card {
-  background: var(--gsi-white);
-  border: 1px solid var(--gsi-gray-200);
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  padding: var(--space-6);
   display: flex;
   flex-direction: column;
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
-  position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .service-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(10, 22, 40, 0.1);
-  border-color: rgba(212, 168, 67, 0.4);
+  border-color: var(--gold-hairline);
 }
 
-.service-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--gsi-navy);
-}
-
-.service-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-  display: block;
-}
-
-.service-card:hover .service-img {
-  transform: scale(1.08);
-}
-
-.media-tag {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  background: rgba(10, 22, 40, 0.85);
-  backdrop-filter: blur(8px);
-  color: var(--gsi-gold-light);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(212, 168, 67, 0.35);
-  letter-spacing: 0.5px;
-}
-
-.service-body {
-  padding: 28px 24px;
+.service-head {
   display: flex;
-  flex-direction: column;
-  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.icon-frame {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--gold-ink);
+  flex-shrink: 0;
 }
 
 .service-card h3 {
-  font-size: 1.2rem;
-  margin-bottom: 12px;
-  color: var(--gsi-navy);
+  margin-bottom: var(--space-2);
 }
 
-.service-card p {
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--gsi-gray-600);
-  margin-bottom: 20px;
+.service-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-5);
 }
 
-.service-features {
+.service-highlights {
   display: grid;
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
   margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px dashed var(--gsi-gray-200);
+  margin-bottom: var(--space-5);
+  border-top: 1px solid var(--hairline);
 }
 
-.service-features li {
+.service-highlights li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 0.85rem;
-  color: var(--gsi-gray-700);
-  line-height: 1.5;
+  gap: var(--space-2);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-primary);
 }
 
-.service-features svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-
-.service-cta {
+.check-box {
+  width: 18px;
+  height: 20px;
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 18px;
-  border-radius: var(--radius-sm);
-  background: var(--gsi-gray-50);
-  border: 1px solid var(--gsi-gray-200);
-  color: var(--gsi-navy);
-  font-weight: 600;
-  font-size: 0.88rem;
-  transition: var(--transition-normal);
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
 }
 
-.service-card:hover .service-cta {
-  background: var(--gsi-navy);
-  color: var(--gsi-gold);
-  border-color: var(--gsi-navy);
+.service-foot {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.service-link:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 1024px) {
@@ -275,6 +337,10 @@ const services = [
 @media (max-width: 640px) {
   .services-grid {
     grid-template-columns: 1fr;
+  }
+
+  .segment-btn {
+    height: 40px;
   }
 }
 </style>

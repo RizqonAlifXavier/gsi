@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
-import AboutSection from './components/AboutSection.vue'
 import ServicesSection from './components/ServicesSection.vue'
-import WhyUsSection from './components/WhyUsSection.vue'
+import AboutSection from './components/AboutSection.vue'
 import ProductsSection from './components/ProductsSection.vue'
 import StatsSection from './components/StatsSection.vue'
+import WhyUsSection from './components/WhyUsSection.vue'
 import TestimonialsSection from './components/TestimonialsSection.vue'
 import FaqSection from './components/FaqSection.vue'
 import ContactSection from './components/ContactSection.vue'
@@ -16,14 +16,15 @@ import EmailFloat from './components/EmailFloat.vue'
 
 <template>
   <div class="app">
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     <NavBar />
-    <main>
+    <main id="main-content">
       <HeroSection />
-      <AboutSection />
       <ServicesSection />
-      <WhyUsSection />
+      <AboutSection />
       <ProductsSection />
       <StatsSection />
+      <WhyUsSection />
       <TestimonialsSection />
       <FaqSection />
       <ContactSection />
@@ -36,7 +37,7 @@ import EmailFloat from './components/EmailFloat.vue'
 
 <style>
 .app {
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 </style>

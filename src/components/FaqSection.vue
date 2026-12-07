@@ -5,25 +5,25 @@ const openIndex = ref<number | null>(0)
 
 const faqs = [
   {
-    q: 'Apa saja sistem keamanan yang disediakan PT Golden Solution Indonesia?',
-    a: 'Kami menyediakan solusi sistem keamanan enterprise & industri terpadu meliputi: CCTV & Thermal Industri (Siqura, Genetec Omnicast VMS), Enterprise Access Control (LenelS2 OnGuard, Genetec Synergis), Kamera Taktis & License Plate ALPR (Reconyx, Bushnell), Sistem Kamera Kendaraan & Alat Berat MDVR (Stonkam), serta integrasi sistem keamanan khusus lainnya.'
+    q: 'Apa saja produk dan jasa yang disediakan PT Golden Solution Indonesia?',
+    a: 'Kami menyediakan perangkat dan instalasi CCTV, Access Control pintu, Smart Digital Door Lock, Fire Alarm System, kamera perimeter dan plat nomor, serta kamera kendaraan atau alat berat dari brand Siqura, Genetec, Lenel, Reconyx, Bushnell, Stonkam, dan lainnya.',
   },
   {
-    q: 'Apakah melayani survey lokasi gratis dan konsultasi desain sistem?',
-    a: 'Ya! Kami memberikan fasilitas survey lokasi gratis dan konsultasi teknis tanpa dipungut biaya untuk wilayah Jabodetabek dan proyek komersial di seluruh Indonesia. Tim kami akan memetakan titik blind spot dan memberikan rekomendasi sistem yang paling efisien sesuai anggaran Anda.'
+    q: 'Apakah bisa konsultasi dan survey lokasi terlebih dahulu sebelum membeli?',
+    a: 'Bisa. Anda dapat menjadwalkan konsultasi kebutuhan dan survey lokasi lebih dulu agar tim teknisi dapat memetakan sudut pemasangan serta menghitung rincian biaya secara jelas.',
   },
   {
-    q: 'Berapa lama garansi produk dan instalasi yang diberikan?',
-    a: 'Seluruh produk perangkat keras kami dijamin 100% original dengan garansi resmi distributor selama 1 hingga 3 tahun (ganti unit / perbaikan pabrik). Selain itu, kami memberikan garansi jasa instalasi dan kabel, serta dukungan teknisi darurat 24/7.'
+    q: 'Apakah perangkat dan jasa pemasangan disertai garansi?',
+    a: 'Seluruh unit berasal dari jalur distribusi resmi dengan garansi pabrik, disertai garansi pengerjaan instalasi dan dukungan teknis purna jual.',
   },
   {
-    q: 'Apakah kamera CCTV bisa dipantau langsung dari HP dari luar kota/luar negeri?',
-    a: 'Tentu bisa. Seluruh sistem CCTV IP maupun NVR/DVR yang kami pasang dikonfigurasikan dengan aplikasi mobile resmi (iOS & Android) berbasis cloud P2P. Anda dapat memantau rekaman langsung, memutar ulang rekaman (playback), dan menerima notifikasi deteksi pergerakan secara real-time dari mana saja selama ada koneksi internet.'
+    q: 'Apakah rekaman CCTV dapat dipantau lewat ponsel dari luar kota?',
+    a: 'Ya. Sistem CCTV dan perekam yang terhubung ke jaringan internet akan kami bantu konfigurasikan ke aplikasi ponsel Anda sehingga pemantauan langsung maupun pemutaran ulang rekaman bisa diakses dari jarak jauh.',
   },
   {
-    q: 'Bagaimana cara pemesanan atau meminta penawaran harga resmi (quotation)?',
-    a: 'Anda dapat langsung menghubungi kami melalui WhatsApp di +62 812-3456-7890, mengisi formulir di website ini, atau mengirimkan email ke sales@gsindonesia.com / sales1@gsindonesia.com. Tim sales kami akan merespon dalam waktu maksimal 15 menit pada jam kerja.'
-  }
+    q: 'Bagaimana cara meminta penawaran harga resmi untuk perusahaan atau rumah?',
+    a: 'Anda dapat mengisi formulir kontak di bawah, menghubungi tim kami via WhatsApp, atau mengirim email ke sales@gsindonesia.com dan sales1@gsindonesia.com.',
+  },
 ]
 
 function toggleFaq(index: number) {
@@ -32,56 +32,67 @@ function toggleFaq(index: number) {
 </script>
 
 <template>
-  <section id="faq" class="faq-section" aria-label="Pertanyaan Umum Seputar CCTV dan Sistem Keamanan">
+  <section id="faq" class="section-block faq-section" aria-label="Pertanyaan umum">
     <div class="container">
-      <div class="section-heading">
-        <span class="section-label">Tanya Jawab (FAQ)</span>
-        <h2>
-          Pertanyaan yang Sering
-          <span class="text-gold">Diajukan</span>
-        </h2>
+      <div class="section-header">
+        <div class="section-kicker">
+          <span class="sig-dot" aria-hidden="true"></span>
+          <span>Tanya jawab</span>
+        </div>
+        <h2>Pertanyaan yang sering diajukan</h2>
         <p>
-          Temukan jawaban cepat seputar pengadaan, instalasi, dan garansi sistem keamanan kami.
+          Informasi singkat seputar pengadaan perangkat, jadwal survey, dan garansi pemasangan
         </p>
       </div>
 
-      <div class="faq-list">
-        <div
-          v-for="(item, i) in faqs"
-          :key="i"
-          class="faq-item"
-          :class="{ open: openIndex === i }"
-        >
-          <button
-            class="faq-question"
-            @click="toggleFaq(i)"
-            :aria-expanded="openIndex === i"
+      <div class="faq-layout">
+        <div class="faq-list">
+          <div
+            v-for="(item, i) in faqs"
+            :key="item.q"
+            class="faq-item"
+            :class="{ open: openIndex === i }"
           >
-            <span>{{ item.q }}</span>
-            <span class="faq-icon" aria-hidden="true">
-              {{ openIndex === i ? '−' : '+' }}
-            </span>
-          </button>
+            <button
+              type="button"
+              class="faq-question"
+              @click="toggleFaq(i)"
+              :aria-expanded="openIndex === i"
+              :aria-controls="'faq-panel-' + i"
+              :id="'faq-trigger-' + i"
+            >
+              <span>{{ item.q }}</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
 
-          <div class="faq-answer" v-show="openIndex === i">
-            <p>{{ item.a }}</p>
+            <div
+              v-show="openIndex === i"
+              :id="'faq-panel-' + i"
+              role="region"
+              :aria-labelledby="'faq-trigger-' + i"
+              class="faq-answer"
+            >
+              <p>{{ item.a }}</p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="faq-cta-banner">
-        <div class="cta-banner-text">
-          <strong>Punya Pertanyaan Khusus Terkait Proyek Anda?</strong>
-          <p>Tim ahli teknis kami siap berdiskusi dan memberikan rekomendasi teknis terbaik.</p>
+        <div class="faq-aside">
+          <h3>Butuh rekomendasi titik pasang</h3>
+          <p>
+            Kirim foto denah atau jelaskan kondisi bangunan Anda agar kami bantu menyusun estimasi perangkat yang dibutuhkan.
+          </p>
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20PT%20Golden%20Solution%20Indonesia,%20saya%20ingin%20konsultasi%20kebutuhan%20keamanan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Chat via WhatsApp
+          </a>
         </div>
-        <a
-          href="https://wa.me/6281234567890?text=Halo%20PT%20Golden%20Solution%20Indonesia,%20saya%20ingin%20konsultasi%20mengenai%20kebutuhan%20keamanan"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-        >
-          Chat WhatsApp Langsung
-        </a>
       </div>
     </div>
   </section>
@@ -89,131 +100,101 @@ function toggleFaq(index: number) {
 
 <style scoped>
 .faq-section {
-  padding: var(--section-padding);
-  background: var(--gsi-gray-50);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.text-gold {
-  color: var(--gsi-gold);
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: var(--space-8);
+  align-items: start;
 }
 
 .faq-list {
-  max-width: 860px;
-  margin: 0 auto 50px;
   display: grid;
-  gap: 16px;
+  gap: var(--space-3);
 }
 
 .faq-item {
-  background: var(--gsi-white);
-  border: 1px solid var(--gsi-gray-200);
-  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: all var(--transition-normal);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .faq-item.open {
-  border-color: var(--gsi-gold);
-  box-shadow: 0 8px 24px rgba(212, 168, 67, 0.12);
+  border-color: var(--gold-hairline);
+  border-left: 3px solid var(--gold-fill);
 }
 
 .faq-question {
   width: 100%;
-  padding: 22px 28px;
+  min-height: 52px;
+  padding: var(--space-4) var(--space-5);
   background: none;
   border: none;
   text-align: left;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--gsi-navy);
-  transition: color var(--transition-fast);
+  gap: var(--space-4);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .faq-question:hover {
-  color: var(--gsi-gold-dark);
+  background: var(--bg-page);
 }
 
-.faq-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--gsi-gray-100);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--gsi-navy);
+.faq-chevron {
   flex-shrink: 0;
-  transition: all var(--transition-fast);
+  color: var(--text-muted);
+  transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
-.faq-item.open .faq-icon {
-  background: var(--gsi-navy);
-  color: var(--gsi-gold);
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--gold-ink);
 }
 
 .faq-answer {
-  padding: 0 28px 24px 28px;
-  animation: fadeIn 0.3s ease;
+  padding: 0 var(--space-5) var(--space-5);
 }
 
 .faq-answer p {
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--gsi-gray-600);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
   margin: 0;
 }
 
-/* Bottom CTA Banner */
-.faq-cta-banner {
-  max-width: 860px;
-  margin: 0 auto;
-  background: linear-gradient(135deg, var(--gsi-navy) 0%, var(--gsi-navy-mid) 100%);
+.faq-aside {
+  background: var(--bg-page);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  padding: 32px 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  border: 1px solid rgba(212, 168, 67, 0.3);
+  padding: var(--space-6);
 }
 
-.cta-banner-text strong {
-  display: block;
-  color: var(--gsi-white);
-  font-size: 1.15rem;
-  margin-bottom: 6px;
+.faq-aside h3 {
+  margin-bottom: var(--space-2);
 }
 
-.cta-banner-text p {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.9rem;
-  margin: 0;
+.faq-aside p {
+  font-size: 14px;
+  margin-bottom: var(--space-5);
 }
 
-@media (max-width: 768px) {
-  .faq-question {
-    padding: 18px 20px;
-    font-size: 0.96rem;
-  }
+.faq-aside .btn {
+  width: 100%;
+}
 
-  .faq-answer {
-    padding: 0 20px 20px 20px;
-  }
-
-  .faq-cta-banner {
-    padding: 24px;
-    flex-direction: column;
-    text-align: center;
+@media (max-width: 900px) {
+  .faq-layout {
+    grid-template-columns: 1fr;
   }
 }
 </style>
-

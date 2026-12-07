@@ -1,206 +1,263 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 
+interface Product {
+  category: string
+  categoryName: string
+  name: string
+  brand: string
+  idealFor: string
+  desc: string
+  specKey: string
+  specVal: string
+}
+
 const activeCategory = ref('all')
+const searchQuery = ref('')
 
 const categories = [
-  { id: 'all', name: 'Semua Kategori' },
-  { id: 'cctv', name: 'CCTV & Industrial Surveillance' },
-  { id: 'access', name: 'Enterprise Access Control' },
-  { id: 'specialized', name: 'Tactical & Perimeter Security' },
-  { id: 'fleet', name: 'Vehicle & Fleet Safety (MDVR)' },
+  { id: 'all', name: 'Semua produk' },
+  { id: 'cctv', name: 'CCTV & VMS' },
+  { id: 'access', name: 'Access control' },
+  { id: 'specialized', name: 'Perimeter & plat' },
+  { id: 'fleet', name: 'Kamera kendaraan' },
 ]
 
-const products = [
+const products: Product[] = [
   {
     category: 'cctv',
-    name: 'Industrial Explosion-Proof & Thermal PTZ Camera',
+    categoryName: 'CCTV industri',
+    name: 'Kamera tahan cuaca & thermal PTZ',
     brand: 'Siqura',
-    image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&auto=format&fit=crop&q=80',
-    desc: 'Kamera CCTV industri heavy-duty stainless steel tahan ledakan (ATEX/IECEx) dan sensor thermal untuk area migas, pertambangan, pabrik kimia, dan maritim.',
-    specs: ['ATEX / IECEx Certified', 'Thermal & Optical Dual', 'Stainless Steel 316L', 'Garansi Resmi'],
-    tag: 'Industrial Grade',
+    idealFor: 'Pabrik, area migas, pertambangan, dan pelabuhan',
+    desc: 'Bodi baja tahan karat 316L bersertifikasi tahan ledakan (ATEX/IECEx) dengan kamera optik dan sensor panas untuk pemantauan area berisiko tinggi.',
+    specKey: 'Sertifikasi',
+    specVal: 'ATEX / IECEx · Thermal + Optik',
   },
   {
     category: 'cctv',
-    name: 'Security Center Omnicast Unified VMS',
+    categoryName: 'Video management',
+    name: 'Security Center Omnicast VMS',
     brand: 'Genetec',
-    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=80',
-    desc: 'Platform VMS terpadu kelas enterprise untuk manajemen terpusat ribuan kamera IP, analitik video cerdas AI, failover otomatis, dan integrasi multi-site.',
-    specs: ['Unified Architecture', 'Failover Redundancy', 'AI Video Analytics', 'Cybersecurity Hardened'],
-    tag: 'Enterprise VMS',
+    idealFor: 'Gedung bertingkat, kawasan bisnis, dan multi-cabang',
+    desc: 'Perangkat lunak pengelolaan kamera IP terpusat untuk ratusan hingga ribuan titik pengawasan lengkap dengan failover otomatis.',
+    specKey: 'Arsitektur',
+    specVal: 'Multi-lokasi · Failover aktif',
   },
   {
     category: 'access',
-    name: 'OnGuard Enterprise Access Control Platform',
+    categoryName: 'Kontrol akses',
+    name: 'OnGuard Access Control Platform',
     brand: 'Lenel (LenelS2)',
-    image: 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=600&auto=format&fit=crop&q=80',
-    desc: 'Standar global sistem kontrol akses gedung dan fasilitas vital dengan otentikasi multi-faktor, kredensial mobile BlueDiamond, dan integrasi elevator.',
-    specs: ['Unlimited Doors Scale', 'BlueDiamond Mobile Credential', 'Biometric & Smart Card', 'Global Standard'],
-    tag: 'Flagship Access',
+    idealFor: 'Perkantoran, bank, rumah sakit, dan apartemen',
+    desc: 'Mengatur hak masuk pintu, lift, dan area terbatas melalui kartu akses, sensor biometrik, atau kredensial mobile BlueDiamond.',
+    specKey: 'Kredensial',
+    specVal: 'Kartu · Biometrik · BlueDiamond',
   },
   {
     category: 'access',
-    name: 'Synergis IP Access Control Management',
+    categoryName: 'IP access',
+    name: 'Synergis IP Access Control',
     brand: 'Genetec',
-    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop&q=80',
-    desc: 'Sistem IP Access Control terbuka yang menyatukan pintu akses dengan pemantauan visual CCTV secara real-time untuk verifikasi keamanan instan.',
-    specs: ['Open Architecture', 'Visual Event Verification', 'Encrypted OSDP v2', 'Cloud & Hybrid Ready'],
-    tag: 'Unified Security',
+    idealFor: 'Kantor modern, ruang server, dan gudang logistik',
+    desc: 'Kontrol pintu berbasis IP yang menyatukan log pembukaan pintu dengan tayangan kamera CCTV untuk verifikasi tamu secara langsung.',
+    specKey: 'Keamanan',
+    specVal: 'Enkripsi OSDP v2 · Verifikasi visual',
   },
   {
     category: 'specialized',
+    categoryName: 'Kamera tersembunyi',
     name: 'HyperFire 2 Covert Security Camera',
     brand: 'Reconyx',
-    image: 'https://images.unsplash.com/photo-1549109926-58f039549485?w=600&auto=format&fit=crop&q=80',
-    desc: 'Kamera pengintai taktis outdoor dengan kecepatan trigger 0.2 detik, No-Glow Covert Infrared tak terlihat mata, serta ketahanan baterai hingga 2 tahun.',
-    specs: ['0.2s Trigger Speed', 'No-Glow Covert IR 45m', 'Ultra-Low Power', 'Made in USA'],
-    tag: 'Tactical Recon',
+    idealFor: 'Pengamanan aset luar ruang dan area tanpa listrik tetap',
+    desc: 'Kamera luar ruang dengan lampu inframerah tak terlihat mata (No-Glow) dan konsumsi daya rendah untuk pemantauan jangka panjang.',
+    specKey: 'Respon',
+    specVal: 'Trigger 0,2 dtk · IR No-Glow',
   },
   {
     category: 'specialized',
+    categoryName: 'Plat nomor',
     name: 'HyperFire License Plate Capture (ALPR)',
     brand: 'Reconyx',
-    image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&auto=format&fit=crop&q=80',
-    desc: 'Kamera spesialis penangkap plat nomor kendaraan bergerak hingga 80 km/jam pada siang dan malam hari tanpa silau sorot lampu.',
-    specs: ['Dedicated Plate Capture', 'Day & Night Optical', 'Weatherproof Rugged', 'Cellular 4G Ready'],
-    tag: 'ALPR Specialist',
+    idealFor: 'Gerbang masuk perumahan, area parkir, dan akses proyek',
+    desc: 'Dirancang khusus menangkap tulisan plat nomor kendaraan melaju hingga 80 km/jam pada siang dan malam hari tanpa silau lampu.',
+    specKey: 'Fungsi',
+    specVal: 'Baca plat siang/malam · Opsi 4G',
   },
   {
     category: 'specialized',
-    name: 'Core DS-4K High Performance Trail & Perimeter Camera',
+    categoryName: 'Perimeter 4K',
+    name: 'Core DS-4K Dual-Sensor Camera',
     brand: 'Bushnell',
-    image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=600&auto=format&fit=crop&q=80',
-    desc: 'Kamera surveillance dual-sensor beresolusi 4K dengan sensor siang & malam terpisah untuk pemantauan perimeter terpencil, perkebunan, dan aset off-grid.',
-    specs: ['Dual Sensor 4K UHD', 'No-Glow High Output', '0.15s Trigger Speed', 'Tahan Cuaca Ekstrem'],
-    tag: 'Perimeter Security',
+    idealFor: 'Perkebunan, pagar gudang, dan lokasi terpencil',
+    desc: 'Memakai dua lensa terpisah untuk siang dan malam dalam resolusi 4K dengan bodi tahan hujan dan panas ekstrem.',
+    specKey: 'Optik',
+    specVal: 'Dual sensor 4K · Trigger 0,15 dtk',
   },
   {
     category: 'fleet',
-    name: '360° Around View & AI BSD Heavy Equipment System',
+    categoryName: 'Armada 360',
+    name: 'Kamera 360° & Deteksi Blind Spot AI',
     brand: 'Stonkam',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=80',
-    desc: 'Sistem kamera 360 derajat tanpa blind spot dilengkapi deteksi pejalan kaki berbasis AI untuk truk tambang, alat berat, armada logistik, dan bus.',
-    specs: ['360° Panoramic Bird View', 'AI Pedestrian Detection', 'Waterproof IP69K', 'Shock & Vibration Proof'],
-    tag: 'Vehicle Safety AI',
+    idealFor: 'Truk logistik, bus, dan alat berat pertambangan',
+    desc: 'Menampilkan pandangan menyeluruh di sekitar kendaraan dengan peringatan otomatis saat mendeteksi pejalan kaki di titik buta.',
+    specKey: 'Ketahanan',
+    specVal: 'Pandangan 360° · Tahan air IP69K',
   },
   {
     category: 'fleet',
-    name: 'Waterproof AI MDVR & Telematics Fleet System',
+    categoryName: 'Telematika MDVR',
+    name: 'MDVR Armada 4G + Sensor Kantuk',
     brand: 'Stonkam',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=80',
-    desc: 'Perekam video armada tahan guncangan dilengkapi AI ADAS (anti-tabrakan) & DSM (deteksi kantuk pengemudi), streaming video 4G, dan GPS real-time.',
-    specs: ['8-CH High Definition MDVR', 'AI ADAS & DSM Fatigue Sensor', '4G Live Stream & GPS', 'Anti-Vibration Aviation Plug'],
-    tag: 'Fleet Telematics',
+    idealFor: 'Perusahaan ekspedisi dan pengawasan pengemudi',
+    desc: 'Perekam video kendaraan tahan guncangan dilengkapi pelacakan GPS, siaran 4G, peringatan jarak aman (ADAS), dan deteksi kantuk.',
+    specKey: 'Konektivitas',
+    specVal: '8-CH HD · GPS + 4G · ADAS/DSM',
   },
 ]
 
 const filteredProducts = computed(() => {
-  if (activeCategory.value === 'all') return products
-  return products.filter(p => p.category === activeCategory.value)
+  const q = searchQuery.value.trim().toLowerCase()
+  return products.filter((p) => {
+    const matchesCategory = activeCategory.value === 'all' || p.category === activeCategory.value
+    if (!matchesCategory) return false
+    if (!q) return true
+    return (
+      p.name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q) ||
+      p.idealFor.toLowerCase().includes(q) ||
+      p.specVal.toLowerCase().includes(q)
+    )
+  })
 })
 
-function getWhatsAppUrl(productName: string) {
-  const text = encodeURIComponent(`Halo PT Golden Solution Indonesia, saya ingin menanyakan penawaran harga dan stok produk: ${productName}`)
+function resetFilters() {
+  activeCategory.value = 'all'
+  searchQuery.value = ''
+}
+
+function getWhatsAppUrl(productName: string, brand: string) {
+  const text = encodeURIComponent(
+    `Halo PT Golden Solution Indonesia, saya ingin menanyakan ketersediaan dan penawaran harga untuk ${productName} (${brand}).`
+  )
   return `https://wa.me/6281234567890?text=${text}`
 }
 </script>
 
 <template>
-  <section id="produk" class="products" aria-label="Katalog Produk Sistem Keamanan PT Golden Solution Indonesia">
+  <section id="produk" class="section-block products" aria-label="Katalog produk keamanan resmi">
     <div class="container">
-      <div class="section-heading">
-        <span class="section-label">Katalog Produk Resmi</span>
-        <h2>
-          Produk Keamanan Unggulan dari
-          <span class="text-gold">Brand Kelas Dunia</span>
-        </h2>
+      <div class="section-header">
+        <div class="section-kicker">
+          <span class="sig-dot" aria-hidden="true"></span>
+          <span>Katalog perangkat</span>
+        </div>
+        <h2>Perangkat resmi dari brand keamanan global</h2>
         <p>
-          Kami hanya mendistribusikan perangkat keamanan asli, bergaransi resmi, dan telah teruji andal di berbagai iklim dan kondisi operasional.
+          Saring menurut jenis sistem atau cari langsung berdasarkan brand maupun kebutuhan
         </p>
       </div>
 
-      <!-- Filter Buttons -->
-      <div class="filter-tabs" role="tablist" aria-label="Filter Kategori Produk">
-        <button
-          v-for="cat in categories"
-          :key="cat.id"
-          class="filter-tab"
-          :class="{ active: activeCategory === cat.id }"
-          @click="activeCategory = cat.id"
-          role="tab"
-          :aria-selected="activeCategory === cat.id"
-        >
-          {{ cat.name }}
+      <div class="catalog-toolbar">
+        <div class="search-box">
+          <label for="product-search" class="sr-only">Cari produk atau brand</label>
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            id="product-search"
+            v-model="searchQuery"
+            type="search"
+            placeholder="Cari brand atau produk"
+          />
+          <button
+            v-if="searchQuery"
+            type="button"
+            class="clear-search"
+            @click="searchQuery = ''"
+            aria-label="Hapus kata kunci pencarian"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="Filter kategori produk">
+          <button
+            v-for="cat in categories"
+            :key="cat.id"
+            type="button"
+            class="filter-tab"
+            :class="{ active: activeCategory === cat.id }"
+            :aria-pressed="activeCategory === cat.id"
+            @click="activeCategory = cat.id"
+          >
+            {{ cat.name }}
+          </button>
+        </div>
+      </div>
+
+      <div v-if="filteredProducts.length === 0" class="empty-state">
+        <p>Tidak ada perangkat yang cocok dengan pencarian "{{ searchQuery }}"</p>
+        <button type="button" class="btn btn-secondary btn-sm" @click="resetFilters">
+          Tampilkan semua produk
         </button>
       </div>
 
-      <!-- Products Grid -->
-      <div class="products-grid">
+      <div v-else class="products-grid">
         <article
-          v-for="(product, i) in filteredProducts"
-          :key="i"
+          v-for="product in filteredProducts"
+          :key="product.name"
           class="product-card"
         >
-          <div class="product-media">
-            <img
-              :src="product.image"
-              :alt="'Jual ' + product.name + ' ' + product.brand + ' - PT Golden Solution Indonesia'"
-              class="product-img"
-              loading="lazy"
-              decoding="async"
-              width="360"
-              height="240"
-            />
-            <div class="product-tag" v-if="product.tag">
-              {{ product.tag }}
-            </div>
-            <span class="product-brand-badge">{{ product.brand }}</span>
+          <div class="card-top-row">
+            <span class="brand-code">{{ product.brand }}</span>
+            <span class="mono-meta">{{ product.categoryName }}</span>
           </div>
 
-          <div class="product-content">
-            <h3>{{ product.name }}</h3>
-            <p>{{ product.desc }}</p>
+          <h3>{{ product.name }}</h3>
+          <p class="product-desc">{{ product.desc }}</p>
 
-            <div class="specs-pills" aria-label="Spesifikasi Utama">
-              <span v-for="spec in product.specs" :key="spec" class="spec-pill">
-                {{ spec }}
-              </span>
+          <dl class="spec-table">
+            <div class="spec-row">
+              <dt>Cocok untuk</dt>
+              <dd>{{ product.idealFor }}</dd>
             </div>
+            <div class="spec-row">
+              <dt>{{ product.specKey }}</dt>
+              <dd class="mono-val">{{ product.specVal }}</dd>
+            </div>
+          </dl>
 
-            <div class="product-action-row">
-              <a
-                :href="getWhatsAppUrl(product.name)"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="product-quote-btn"
-                :title="'Minta penawaran harga ' + product.name"
-              >
-                <span>Minta Penawaran</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </a>
-            </div>
+          <div class="product-foot">
+            <a
+              :href="getWhatsAppUrl(product.name, product.brand)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="product-quote-link"
+            >
+              <span>Minta penawaran</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
           </div>
         </article>
       </div>
 
       <div class="products-brand-banner">
-        <span class="brand-support-label">Authorized Partner & Solution Integrator:</span>
-        <div class="brands-row">
-          <span class="brand-item">SIQURA</span>
-          <span class="brand-divider">•</span>
-          <span class="brand-item">GENETEC</span>
-          <span class="brand-divider">•</span>
-          <span class="brand-item">LENEL</span>
-          <span class="brand-divider">•</span>
-          <span class="brand-item">RECONYX</span>
-          <span class="brand-divider">•</span>
-          <span class="brand-item">BUSHNELL</span>
-          <span class="brand-divider">•</span>
-          <span class="brand-item">STONKAM</span>
-          <span class="brand-divider">•</span>
-          <span class="brand-item">& OTHERS</span>
+        <div class="banner-info">
+          <strong class="banner-title">Membutuhkan tipe atau brand lain untuk spesifikasi proyek?</strong>
+          <p class="banner-copy">
+            Selain <span>Siqura</span>, <span>Genetec</span>, <span>Lenel</span>, <span>Reconyx</span>, <span>Bushnell</span>, dan <span>Stonkam</span>, kami juga melayani pengadaan dan integrasi perangkat keamanan lain sesuai kebutuhan proyek Anda.
+          </p>
         </div>
+        <a href="#kontak" class="btn btn-primary btn-sm">Konsultasikan spesifikasi</a>
       </div>
     </div>
   </section>
@@ -208,224 +265,292 @@ function getWhatsAppUrl(productName: string) {
 
 <style scoped>
 .products {
-  padding: var(--section-padding);
-  background: var(--gsi-gray-50);
+  background: var(--bg-card);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.text-gold {
-  color: var(--gsi-gold);
-}
-
-/* Filter Tabs */
-.filter-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 48px;
-  flex-wrap: wrap;
-}
-
-.filter-tab {
-  padding: 11px 24px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--gsi-gray-300);
-  background: var(--gsi-white);
-  color: var(--gsi-gray-700);
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all var(--transition-normal);
-  font-family: inherit;
-}
-
-.filter-tab:hover {
-  border-color: var(--gsi-gold);
-  color: var(--gsi-navy);
-}
-
-.filter-tab.active {
-  background: var(--gsi-navy);
-  color: var(--gsi-white);
-  border-color: var(--gsi-navy);
-  box-shadow: 0 4px 14px rgba(10, 22, 40, 0.2);
-}
-
-/* Products Grid */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-
-.product-card {
-  background: var(--gsi-white);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--gsi-gray-200);
-  display: flex;
-  flex-direction: column;
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
-}
-
-.product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(10, 22, 40, 0.08);
-  border-color: rgba(212, 168, 67, 0.35);
-}
-
-.product-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--gsi-navy);
-}
-
-.product-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.6s ease;
-}
-
-.product-card:hover .product-img {
-  transform: scale(1.06);
-}
-
-.product-tag {
+.sr-only {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--gsi-gold), var(--gsi-gold-dark));
-  color: var(--gsi-navy);
-  box-shadow: var(--shadow-sm);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.product-brand-badge {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  background: rgba(10, 22, 40, 0.85);
-  color: var(--gsi-gold-light);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 4px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  backdrop-filter: blur(6px);
-}
-
-.product-content {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.product-content h3 {
-  font-size: 1.1rem;
-  margin-bottom: 8px;
-  color: var(--gsi-navy);
-  line-height: 1.4;
-}
-
-.product-content p {
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--gsi-gray-600);
-  margin-bottom: 18px;
-}
-
-.specs-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-  margin-top: auto;
-}
-
-.spec-pill {
-  font-size: 0.74rem;
-  background: var(--gsi-gray-100);
-  color: var(--gsi-gray-700);
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-weight: 500;
-}
-
-.product-action-row {
-  padding-top: 14px;
-  border-top: 1px solid var(--gsi-gray-100);
-}
-
-.product-quote-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  background: rgba(212, 168, 67, 0.12);
-  color: var(--gsi-gold-dark);
-  font-weight: 600;
-  font-size: 0.86rem;
-  transition: all var(--transition-normal);
-}
-
-.product-quote-btn:hover {
-  background: var(--gsi-gold);
-  color: var(--gsi-navy);
-}
-
-/* Brands Banner */
-.products-brand-banner {
-  margin-top: 50px;
-  background: var(--gsi-navy);
-  border-radius: var(--radius-lg);
-  padding: 24px 32px;
+.catalog-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--space-4);
   flex-wrap: wrap;
-  border: 1px solid rgba(212, 168, 67, 0.2);
+  margin-bottom: var(--space-8);
 }
 
-.brand-support-label {
-  color: var(--gsi-gold);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
 }
 
-.brands-row {
+.search-icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.clear-search {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+}
+
+.clear-search:hover {
+  color: var(--text-primary);
+  background: var(--bg-raised);
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-tab {
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-raised);
+}
+
+.filter-tab.active {
+  background: var(--text-primary);
+  border-color: var(--gold-fill-border);
+  color: var(--bg-card);
+  box-shadow: inset 0 -2px 0 var(--gold-fill);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-10) var(--space-6);
+  background: var(--bg-page);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+}
+
+.empty-state p {
+  margin-bottom: var(--space-4);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.product-card:hover {
+  border-color: var(--gold-hairline);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.brand-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.product-card h3 {
+  margin-bottom: var(--space-2);
+}
+
+.product-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-5);
+}
+
+.spec-table {
+  margin-top: auto;
+  margin-bottom: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13px;
+  line-height: 18px;
+  align-items: start;
+}
+
+.spec-row:first-child {
+  min-height: 52px;
+}
+
+.spec-row:last-child {
+  min-height: 52px;
+}
+
+.spec-row dt {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.spec-row dd {
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.mono-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-foot {
+  padding-top: var(--space-1);
+}
+
+.product-quote-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.product-quote-link:hover {
+  color: var(--accent);
+}
+
+.products-brand-banner {
+  margin-top: var(--space-8);
+  background: var(--bg-page);
+  border: 1px solid var(--gold-hairline);
+  border-left: 3px solid var(--gold-fill);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
   flex-wrap: wrap;
 }
 
-.brand-item {
-  color: rgba(255, 255, 255, 0.85);
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 1.5px;
+.banner-info {
+  flex: 1;
+  min-width: 260px;
 }
 
-.brand-divider {
-  color: var(--gsi-gold);
-  opacity: 0.5;
+.banner-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.banner-copy {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.banner-copy span {
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 @media (max-width: 1024px) {
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .search-box {
+    max-width: none;
+  }
+
+  .filter-tab {
+    height: 40px;
   }
 }
 
@@ -436,11 +561,11 @@ function getWhatsAppUrl(productName: string) {
 
   .products-brand-banner {
     flex-direction: column;
-    text-align: center;
+    align-items: flex-start;
   }
 
-  .brands-row {
-    justify-content: center;
+  .products-brand-banner .btn {
+    width: 100%;
   }
 }
 </style>

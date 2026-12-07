@@ -5,17 +5,21 @@ const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
 const navLinks = [
-  { name: 'Beranda', href: '#beranda' },
-  { name: 'Tentang Kami', href: '#tentang' },
   { name: 'Layanan', href: '#layanan' },
+  { name: 'Cara kerja', href: '#tentang' },
   { name: 'Produk', href: '#produk' },
-  { name: 'Testimoni', href: '#testimoni' },
+  { name: 'Penerapan', href: '#penerapan' },
   { name: 'FAQ', href: '#faq' },
-  { name: 'Kontak', href: '#kontak' },
 ]
 
 function handleScroll() {
-  isScrolled.value = window.scrollY > 40
+  isScrolled.value = window.scrollY > 8
+}
+
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    isMobileMenuOpen.value = false
+  }
 }
 
 function toggleMobileMenu() {
@@ -28,226 +32,230 @@ function closeMobileMenu() {
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('keydown', handleKeydown)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('keydown', handleKeydown)
 })
 </script>
 
 <template>
-  <header class="navbar-wrapper">
-    <nav class="navbar" :class="{ scrolled: isScrolled }" aria-label="Navigasi Utama">
-      <div class="container nav-container">
-        <a href="#beranda" class="nav-logo" @click="closeMobileMenu" title="PT Golden Solution Indonesia - Beranda">
-          <div class="logo-icon">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <rect width="36" height="36" rx="8" fill="url(#nav-logo-grad)"/>
-              <path d="M18 7L9 11V17C9 22.5 12.8 27.6 18 29C23.2 27.6 27 22.5 27 17V11L18 7Z" stroke="#0A1628" stroke-width="2.5" fill="none"/>
-              <path d="M15 17.5L17.5 20L21.5 15" stroke="#0A1628" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <defs>
-                <linearGradient id="nav-logo-grad" x1="0" y1="0" x2="36" y2="36">
-                  <stop offset="0%" stop-color="#FDE68A"/>
-                  <stop offset="50%" stop-color="#D4A843"/>
-                  <stop offset="100%" stop-color="#B8922F"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <div class="logo-text">
-            <span class="logo-name">GOLDEN SOLUTION</span>
-            <span class="logo-sub">INDONESIA • SECURITY SYSTEMS</span>
-          </div>
+  <header class="site-header" :class="{ scrolled: isScrolled }">
+    <nav class="container nav-container" aria-label="Navigasi utama">
+      <a href="#beranda" class="nav-logo" @click="closeMobileMenu" title="PT Golden Solution Indonesia">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="#111827"/>
+            <path d="M14 6L8 8.7V13.6C8 17.8 10.6 21.5 14 22.8C17.4 21.5 20 17.8 20 13.6V8.7L14 6Z" stroke="#D4B26A" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="2.2" fill="#C69C43"/>
+          </svg>
+        </span>
+        <span class="logo-name">Golden Solution Indonesia</span>
+      </a>
+
+      <div class="nav-desktop">
+        <ul class="nav-links">
+          <li v-for="link in navLinks" :key="link.name">
+            <a :href="link.href" class="nav-link">{{ link.name }}</a>
+          </li>
+        </ul>
+        <a href="#kontak" class="btn btn-primary btn-sm">
+          Konsultasi
         </a>
-
-        <div class="nav-links" :class="{ active: isMobileMenuOpen }">
-          <a
-            v-for="link in navLinks"
-            :key="link.name"
-            :href="link.href"
-            class="nav-link"
-            @click="closeMobileMenu"
-          >
-            {{ link.name }}
-          </a>
-          <a href="#kontak" class="btn btn-primary nav-cta" @click="closeMobileMenu">
-            Konsultasi Gratis
-          </a>
-        </div>
-
-        <button
-          class="mobile-toggle"
-          @click="toggleMobileMenu"
-          :aria-expanded="isMobileMenuOpen"
-          :aria-label="isMobileMenuOpen ? 'Tutup navigasi' : 'Buka navigasi menu'"
-        >
-          <span :class="{ open: isMobileMenuOpen }"></span>
-          <span :class="{ open: isMobileMenuOpen }"></span>
-          <span :class="{ open: isMobileMenuOpen }"></span>
-        </button>
       </div>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        @click="toggleMobileMenu"
+        :aria-expanded="isMobileMenuOpen"
+        aria-controls="mobile-nav-drawer"
+        :aria-label="isMobileMenuOpen ? 'Tutup menu' : 'Buka menu'"
+      >
+        <svg v-if="!isMobileMenuOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
     </nav>
+
+    <div
+      v-if="isMobileMenuOpen"
+      id="mobile-nav-drawer"
+      class="mobile-drawer"
+      role="region"
+      aria-label="Menu navigasi"
+    >
+      <div class="container mobile-drawer-inner">
+        <ul class="mobile-links">
+          <li v-for="link in navLinks" :key="link.name">
+            <a :href="link.href" class="mobile-link" @click="closeMobileMenu">
+              {{ link.name }}
+            </a>
+          </li>
+        </ul>
+        <a href="#kontak" class="btn btn-primary mobile-cta" @click="closeMobileMenu">
+          Konsultasi &amp; survey
+        </a>
+      </div>
+    </div>
   </header>
 </template>
 
 <style scoped>
-.navbar-wrapper {
-  position: relative;
-}
-
-.navbar {
+.site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 18px 0;
-  transition: all var(--transition-normal);
-  background: transparent;
+  background: rgba(247, 246, 242, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 2px solid var(--gold-fill);
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
-.navbar.scrolled {
-  background: rgba(10, 22, 40, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(212, 168, 67, 0.2);
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-sm);
 }
 
 .nav-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: 64px;
+  gap: var(--space-5);
 }
 
 .nav-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  z-index: 1001;
-  text-decoration: none;
+  gap: var(--space-3);
+  flex-shrink: 0;
 }
 
-.logo-text {
+.logo-mark {
   display: flex;
-  flex-direction: column;
+  align-items: center;
 }
 
 .logo-name {
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.5px;
-  color: var(--gsi-white);
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
 }
 
-.logo-sub {
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: var(--gsi-gold);
-  letter-spacing: 1.5px;
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: var(--space-1);
 }
 
 .nav-link {
-  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
-  transition: all var(--transition-fast);
-  position: relative;
-  padding: 4px 0;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--gsi-gold);
-  transition: width var(--transition-normal);
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .nav-link:hover {
-  color: var(--gsi-gold);
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-.nav-cta {
-  padding: 10px 22px;
-  font-size: 0.85rem;
+  color: var(--text-primary);
+  background: var(--bg-raised);
 }
 
 .mobile-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-primary);
+}
+
+.mobile-drawer {
+  display: none;
+  background: var(--bg-card);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: var(--shadow-float);
+}
+
+.mobile-drawer-inner {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-6);
+  display: flex;
   flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  z-index: 1001;
+  gap: var(--space-4);
 }
 
-.mobile-toggle span {
-  display: block;
-  width: 26px;
-  height: 2.5px;
-  background: var(--gsi-white);
-  transition: all var(--transition-normal);
-  border-radius: 2px;
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
-.mobile-toggle span.open:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
+.mobile-link {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
-.mobile-toggle span.open:nth-child(2) {
-  opacity: 0;
+.mobile-link:hover {
+  background: var(--bg-raised);
 }
 
-.mobile-toggle span.open:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
+.mobile-cta {
+  width: 100%;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 860px) {
+  .nav-desktop {
+    display: none;
+  }
+
   .mobile-toggle {
-    display: flex;
+    display: inline-flex;
   }
 
-  .nav-links {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--gsi-navy);
-    flex-direction: column;
-    justify-content: center;
-    gap: 24px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    padding: 40px;
+  .mobile-drawer {
+    display: block;
   }
+}
 
-  .nav-links.active {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .nav-link {
-    font-size: 1.15rem;
-    font-weight: 600;
+@media (max-width: 400px) {
+  .logo-name {
+    font-size: 15px;
   }
 }
 </style>
