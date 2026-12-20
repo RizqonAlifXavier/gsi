@@ -8,11 +8,11 @@ const closeBtnRef = ref<HTMLButtonElement | null>(null)
 
 const emailTo = 'sales@gsindonesia.com'
 const emailCc = 'sales1@gsindonesia.com'
-const emailSubject = 'Permintaan Penawaran Sistem Keamanan - PT Golden Solution Indonesia'
+const emailSubject = 'Konsultasi & Pertanyaan Produk - PT Golden Solution Indonesia'
 
 const emailBodyTemplate = `Yth. Tim Sales PT Golden Solution Indonesia,
 
-Saya ingin berkonsultasi dan meminta penawaran harga (RAB) sistem keamanan dengan rincian berikut:
+Saya ingin berkonsultasi dan mengajukan pertanyaan mengenai produk sistem keamanan dengan rincian berikut:
 
 1. Data Pemohon
    - Nama Lengkap / Perusahaan : 
@@ -20,16 +20,13 @@ Saya ingin berkonsultasi dan meminta penawaran harga (RAB) sistem keamanan denga
    - Kota / Lokasi Proyek      : 
 
 2. Kebutuhan Sistem Keamanan:
-   [ ] Kamera CCTV & Pengawasan (Siqura / Genetec VMS)
-   [ ] Smart Digital Door Lock
-   [ ] Access Control Pintu (LenelS2 / Genetec Synergis)
-   [ ] Fire Alarm & Smoke Detector
-   [ ] Kamera Perimeter & Plat Nomor (Reconyx / Bushnell)
-   [ ] Kamera Kendaraan & Armada (Stonkam MDVR)
-   [ ] Jasa Instalasi & Perawatan Berkala
+   [ ] Fire Alarm & Deteksi Dini
+   [ ] Paket IP CCTV & VMS
+   [ ] Access Control & Smart Digital Door Lock
+   [ ] Jasa Instalasi & Perawatan Sistem
 
 3. Keterangan Tambahan:
-   (Perkiraan jumlah titik kamera, tipe bangunan, atau rencana survey lokasi)
+   (Perkiraan jumlah titik kamera, tipe bangunan, atau pertanyaan mengenai spesifikasi produk)
 
 Terima kasih.
 
@@ -101,292 +98,110 @@ async function copyTemplate() {
 </script>
 
 <template>
-  <div class="email-float-wrapper">
+  <div>
+    <!-- Soft Pill Floating Email Button -->
     <button
       ref="triggerBtnRef"
       type="button"
-      class="email-float-btn"
+      class="fixed bottom-[68px] sm:bottom-[72px] right-4 sm:right-5 z-40 w-11 h-11 sm:w-auto sm:h-10 sm:px-4 rounded-full bg-white border border-stone-300 text-navy-900 hover:bg-ivory-50 hover:border-stone-400 inline-flex items-center justify-center gap-2 text-[13.5px] font-medium shadow-[0_8px_24px_rgba(16,24,39,0.12)] transition-colors cursor-pointer"
       @click="toggleModal"
-      aria-label="Kirim email atau salin template penawaran"
+      aria-label="Kirim email atau salin template konsultasi produk"
       :aria-expanded="isOpen"
       aria-haspopup="dialog"
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="w-[18px] h-[18px] sm:w-4 sm:h-4 text-gold-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
         <polyline points="22,6 12,13 2,6"/>
       </svg>
-      <span>Email</span>
+      <span class="hidden sm:inline">Email</span>
     </button>
 
+    <!-- Backdrop -->
     <div
       v-if="isOpen"
-      class="email-modal-backdrop"
+      class="fixed inset-0 bg-navy-950/60 z-50"
       @click="closeModal"
     ></div>
 
+    <!-- Email Template Modal -->
     <div
       v-if="isOpen"
-      class="email-template-card"
+      class="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[468px] max-h-[calc(100vh-32px)] bg-white rounded-2xl shadow-[var(--shadow-panel)] border border-stone-200 z-50 flex flex-col overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="email-dialog-title"
     >
-      <div class="template-header">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 bg-ivory-50 border-b border-slate-200">
         <div>
-          <h3 id="email-dialog-title">Kirim email penawaran</h3>
-          <p>Pilih aplikasi email atau salin format pesan</p>
+          <h3 id="email-dialog-title" class="text-[16px] font-semibold text-navy-900">
+            Kirim email konsultasi produk
+          </h3>
+          <p class="text-[13px] text-slate-500 mt-0.5">
+            Pilih aplikasi email atau salin format pesan resmi
+          </p>
         </div>
         <button
           ref="closeBtnRef"
           type="button"
-          class="close-btn"
+          class="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-navy-900 hover:bg-ivory-50 flex items-center justify-center cursor-pointer transition-colors"
           @click="closeModal"
           aria-label="Tutup dialog email"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
         </button>
       </div>
 
-      <div class="recipient-pills">
-        <div class="pill-row">
-          <span class="pill-label">Kepada</span>
-          <span class="pill-value mono-meta">{{ emailTo }}</span>
+      <div class="px-5 py-3.5 border-b border-slate-200 space-y-1.5 text-[13px]">
+        <div class="flex items-baseline gap-3">
+          <span class="text-slate-500 w-14 shrink-0">Kepada</span>
+          <span class="font-mono text-[12.5px] text-navy-900">{{ emailTo }}</span>
         </div>
-        <div class="pill-row">
-          <span class="pill-label">CC</span>
-          <span class="pill-value mono-meta">{{ emailCc }}</span>
+        <div class="flex items-baseline gap-3">
+          <span class="text-slate-500 w-14 shrink-0">CC</span>
+          <span class="font-mono text-[12.5px] text-navy-900">{{ emailCc }}</span>
         </div>
-        <div class="pill-row">
-          <span class="pill-label">Subjek</span>
-          <span class="pill-value subject-text">{{ emailSubject }}</span>
+        <div class="flex items-baseline gap-3 min-w-0">
+          <span class="text-slate-500 w-14 shrink-0">Subjek</span>
+          <span class="text-slate-700 truncate">{{ emailSubject }}</span>
         </div>
       </div>
 
-      <div class="action-buttons-group">
-        <a :href="mailtoUrl" class="btn btn-primary btn-sm" @click="closeModal">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 px-5 py-4">
+        <a :href="mailtoUrl" class="btn-ink h-10 text-[13.5px]" @click="closeModal">
           Aplikasi email
         </a>
-        <a :href="gmailWebUrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" @click="closeModal">
+        <a
+          :href="gmailWebUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-brass h-10 text-[13.5px]"
+          @click="closeModal"
+        >
           Gmail web
         </a>
         <button
           type="button"
-          class="btn btn-secondary btn-sm btn-copy"
-          :class="{ copied: copied }"
+          class="sm:col-span-2 h-10 rounded-lg border text-[13.5px] font-medium transition-colors cursor-pointer"
+          :class="
+            copied
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+              : 'border-slate-300 bg-white text-navy-900 hover:bg-ivory-50'
+          "
           @click="copyTemplate"
         >
-          <span>{{ copied ? 'Template tersalin' : 'Salin template teks' }}</span>
+          {{ copied ? 'Template tersalin ke clipboard' : 'Salin template teks' }}
         </button>
       </div>
 
-      <div class="template-preview-wrapper">
-        <div class="preview-header">Pratinjau isi email</div>
-        <pre class="template-preview-content">{{ emailBodyTemplate }}</pre>
+      <div class="px-5 pb-5 overflow-y-auto flex-1">
+        <div class="text-[12px] font-medium text-slate-500 mb-2">
+          Pratinjau isi email
+        </div>
+        <pre class="rounded-lg bg-ivory-50 border border-slate-200 p-3 font-mono text-[12px] leading-relaxed text-slate-700 whitespace-pre-wrap break-words max-h-[190px] overflow-y-auto">{{ emailBodyTemplate }}</pre>
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.email-float-btn {
-  position: fixed;
-  bottom: 72px;
-  right: 20px;
-  height: 40px;
-  padding: 0 var(--space-4);
-  background: var(--bg-card);
-  border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 14px;
-  font-weight: 500;
-  box-shadow: var(--shadow-float);
-  z-index: 990;
-  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-}
-
-.email-float-btn svg {
-  color: var(--gold-ink);
-}
-
-.email-float-btn:hover {
-  background: var(--bg-raised);
-  border-color: var(--gold-fill);
-}
-
-.email-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(11, 13, 20, 0.56);
-  z-index: 1000;
-}
-
-.email-template-card {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: min(480px, calc(100vw - 32px));
-  max-height: calc(100vh - 40px);
-  background: var(--bg-card);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-float);
-  border: 1px solid var(--hairline);
-  z-index: 1001;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: fadeInUp var(--dur-menu) var(--ease-out);
-}
-
-.template-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--hairline);
-  background: var(--bg-page);
-}
-
-.template-header h3 {
-  font-size: 16px;
-  margin: 0;
-}
-
-.template-header p {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin: 2px 0 0;
-}
-
-.close-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--hairline);
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.close-btn:hover {
-  color: var(--text-primary);
-  background: var(--bg-raised);
-}
-
-.recipient-pills {
-  padding: var(--space-3) var(--space-5);
-  border-bottom: 1px solid var(--hairline);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  font-size: 13px;
-}
-
-.pill-row {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.pill-label {
-  color: var(--text-muted);
-  min-width: 52px;
-}
-
-.pill-value {
-  color: var(--text-primary);
-}
-
-.subject-text {
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.action-buttons-group {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-5);
-}
-
-.btn-copy {
-  grid-column: span 2;
-}
-
-.btn-copy.copied {
-  border-color: var(--positive);
-  color: var(--positive);
-}
-
-.template-preview-wrapper {
-  padding: 0 var(--space-5) var(--space-5);
-  overflow-y: auto;
-  flex: 1;
-}
-
-.preview-header {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-bottom: var(--space-2);
-}
-
-.template-preview-content {
-  background: var(--bg-page);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--text-secondary);
-  white-space: pre-wrap;
-  word-break: break-word;
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 580px) {
-  .email-float-btn {
-    bottom: 68px;
-    right: 16px;
-  }
-
-  .email-template-card {
-    bottom: 12px;
-    right: 12px;
-    left: 12px;
-    width: auto;
-  }
-
-  .action-buttons-group {
-    grid-template-columns: 1fr;
-  }
-
-  .btn-copy {
-    grid-column: span 1;
-  }
-}
-</style>

@@ -1,316 +1,239 @@
 <script setup lang="ts">
-import heroCameraImg from '@/assets/hero-security.jpg'
+import { ref } from 'vue'
+import heroBuildingImg from '@/assets/hero-corporate-security.jpg'
 
-const systemColumns = [
-  {
-    domain: 'CCTV & VMS',
-    brands: 'Siqura · Genetec',
-    note: 'Kamera industri, thermal & kontrol terpusat',
-  },
-  {
-    domain: 'Access & Door Lock',
-    brands: 'LenelS2 · Genetec',
-    note: 'Akses pintu kartu, biometrik & smart lock',
-  },
-  {
-    domain: 'Perimeter & Plat',
-    brands: 'Reconyx · Bushnell',
-    note: 'Kamera luar ruang 4K & pembaca plat ALPR',
-  },
-  {
-    domain: 'Armada & Fire Alarm',
-    brands: 'Stonkam · Gedung',
-    note: 'Kamera 360° kendaraan & deteksi kebakaran',
-  },
-]
+const quickForm = ref({
+  name: '',
+  phone: '',
+  system: '',
+  propertyType: '',
+})
+
+const formError = ref('')
+const submittedNotice = ref('')
+
+function validateQuickForm(): boolean {
+  const name = quickForm.value.name.trim()
+  const digits = quickForm.value.phone.replace(/[\s\-()+]/g, '')
+
+  if (name.length < 2) {
+    formError.value = 'Isi nama lengkap atau nama perusahaan Anda'
+    return false
+  }
+  if (!/^\d{8,15}$/.test(digits)) {
+    formError.value = 'Isi nomor telepon atau WhatsApp yang valid (8 hingga 15 angka)'
+    return false
+  }
+  formError.value = ''
+  return true
+}
+
+function buildQuickMessage(): string {
+  return [
+    'Halo PT Golden Solution Indonesia, saya ingin berkonsultasi dan bertanya mengenai produk sistem keamanan:',
+    '',
+    `Nama / Perusahaan: ${quickForm.value.name.trim()}`,
+    `No. WhatsApp / Telepon: ${quickForm.value.phone.trim()}`,
+    `Sistem Keamanan: ${quickForm.value.system || 'Konsultasi sistem'}`,
+    `Jenis Lokasi: ${quickForm.value.propertyType || 'Belum ditentukan'}`,
+  ].join('\n')
+}
+
+function submitConsultWhatsApp() {
+  if (!validateQuickForm()) return
+  const text = encodeURIComponent(buildQuickMessage())
+  window.open(`https://wa.me/622126055968?text=${text}`, '_blank', 'noopener,noreferrer')
+  submittedNotice.value = 'Pertanyaan Anda diarahkan ke WhatsApp tim sales kami.'
+}
+
+function submitConsultEmail() {
+  if (!validateQuickForm()) return
+  const subject = encodeURIComponent(
+    `Konsultasi & Pertanyaan Produk (${quickForm.value.system || 'Sistem Keamanan'}) - ${quickForm.value.name.trim()}`
+  )
+  const body = encodeURIComponent(buildQuickMessage())
+  window.location.href = `mailto:sales@gsindonesia.com?cc=sales1@gsindonesia.com&subject=${subject}&body=${body}`
+  submittedNotice.value = 'Draf email diarahkan ke sales@gsindonesia.com dan sales1@gsindonesia.com.'
+}
 </script>
 
 <template>
-  <section id="beranda" class="hero" aria-label="Pengenalan PT Golden Solution Indonesia">
-    <div class="hero-stage">
-      <!-- Scene Image positioned on the right with smooth background blend -->
-      <div class="hero-scene" aria-hidden="true">
+  <section id="beranda" class="relative bg-ivory-50 pt-[72px]" aria-label="Pengenalan PT Golden Solution Indonesia">
+    <!-- Twilight Architectural Hero Backdrop -->
+    <div class="relative overflow-hidden bg-navy-950">
+      <div class="absolute inset-0 z-0 pointer-events-none select-none" aria-hidden="true">
         <img
-          :src="heroCameraImg"
-          alt="Kamera pengawas dome dan bullet arsitektural terpasang rapi"
-          class="hero-scene-img"
-          width="1376"
-          height="768"
+          :src="heroBuildingImg"
+          alt="Gedung komersial modern dan teknisi memeriksa panel kontrol keamanan"
+          class="w-full h-full object-cover object-center lg:object-right"
+          width="1344"
+          height="756"
           fetchpriority="high"
           decoding="async"
         />
-        <div class="scene-fade-left"></div>
-        <div class="scene-fade-bottom"></div>
+        <div
+          class="absolute inset-0"
+          style="background: linear-gradient(96deg, rgba(11, 16, 27, 0.92) 0%, rgba(11, 16, 27, 0.82) 42%, rgba(11, 16, 27, 0.42) 70%, rgba(11, 16, 27, 0.30) 100%);"
+        ></div>
+        <div
+          class="absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(11, 16, 27, 0.22) 0%, transparent 25%, transparent 80%, rgba(11, 16, 27, 0.56) 100%);"
+        ></div>
       </div>
 
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <div class="hero-kicker">
-            <span class="sig-dot" aria-hidden="true"></span>
-            <span>PT Golden Solution Indonesia</span>
+      <div class="container-site relative z-10 py-14 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Natural Editorial Copy -->
+          <div class="lg:col-span-7 text-left">
+            <p class="text-[14px] font-medium text-gold-300">
+              Sistem keamanan &amp; jasa instalasi resmi di Indonesia
+            </p>
+
+            <h1 class="mt-3.5 text-[34px] sm:text-[44px] lg:text-[48px] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
+              Perangkat keamanan resmi dengan instalasi yang rapi dan siap pakai
+            </h1>
+
+            <p class="mt-4 max-w-[530px] text-[16px] leading-[1.7] text-slate-200/90">
+              Kami membantu pengadaan hingga pemasangan fire alarm, IP CCTV &amp; VMS, serta access control dan smart door lock untuk perkantoran, pabrik, gudang, maupun hunian.
+            </p>
+
+            <!-- Relaxed Inline Credentials (Replaces Rigid Bullet Checklist) -->
+            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px] text-slate-200">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>
+                <span>Unit jalur resmi bergaransi</span>
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>
+                <span>Teknisi internal berpengalaman</span>
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>
+                <span>Konsultasi &amp; informasi produk</span>
+              </span>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#layanan" class="btn-outline-dark h-11 px-6 text-[14.5px]">
+                Lihat layanan kami
+              </a>
+              <a
+                href="tel:+622126055968"
+                class="text-[14.5px] font-medium text-slate-200 hover:text-gold-300 transition-colors tabular"
+              >
+                (021) 26055968
+              </a>
+            </div>
           </div>
 
-          <h1>Perangkat keamanan resmi dan jasa instalasi siap pakai</h1>
+          <!-- Right Consultation & Product Inquiry Card -->
+          <div id="konsultasi" class="lg:col-span-5 scroll-mt-24">
+            <div class="rounded-2xl bg-white p-6 sm:p-8 shadow-[var(--shadow-panel)]">
+              <h2 class="text-[20px] font-semibold tracking-[-0.015em] text-navy-900">
+                Konsultasi &amp; pertanyaan produk
+              </h2>
+              <p class="mt-1.5 text-[14px] text-slate-500 leading-relaxed">
+                Sampaikan kebutuhan atau pertanyaan seputar produk kami, tim kami siap memberikan informasi dan rekomendasi perangkat.
+              </p>
 
-          <p class="hero-sub">
-            Menjual dan memasang sistem CCTV, access door lock, fire alarm, kamera perimeter, dan kamera armada untuk rumah, kantor, hingga fasilitas industri
-          </p>
+              <form class="mt-6 space-y-4" @submit.prevent="submitConsultWhatsApp" novalidate>
+                <div
+                  v-if="formError"
+                  class="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-[13px] text-red-700"
+                  role="alert"
+                >
+                  {{ formError }}
+                </div>
 
-          <div class="hero-actions">
-            <a href="#kontak" class="btn btn-gold">Konsultasi &amp; survey</a>
-            <a href="#produk" class="btn btn-secondary">Lihat katalog produk</a>
-          </div>
-        </div>
-      </div>
-    </div>
+                <div
+                  v-if="submittedNotice"
+                  class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-[13px] text-emerald-800"
+                  role="status"
+                >
+                  {{ submittedNotice }}
+                </div>
 
-    <!-- Integrated Product Coverage Window rising along the bottom edge -->
-    <div class="container hero-coverage-wrap">
-      <div class="coverage-panel" role="region" aria-label="Ringkasan sistem keamanan dan partner resmi">
-        <div class="coverage-bar">
-          <span class="coverage-title">
-            <span class="sig-dot sig-dot-live" aria-hidden="true"></span>
-            <span>Sistem yang kami suplai &amp; pasang</span>
-          </span>
-          <span class="mono-meta">Jakarta &amp; seluruh Indonesia</span>
-        </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="hero-name" class="block text-[13px] font-medium text-slate-700 mb-1.5">
+                      Nama / perusahaan
+                    </label>
+                    <input
+                      id="hero-name"
+                      v-model="quickForm.name"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="Nama Anda"
+                      class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-[14px] text-navy-900 placeholder:text-slate-400 focus:border-gold-600 focus:ring-2 focus:ring-gold-400/20 focus:outline-none transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label for="hero-phone" class="block text-[13px] font-medium text-slate-700 mb-1.5">
+                      No. WhatsApp
+                    </label>
+                    <input
+                      id="hero-phone"
+                      v-model="quickForm.phone"
+                      type="tel"
+                      autocomplete="tel"
+                      placeholder="0812xxxxxxxx"
+                      class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-[14px] text-navy-900 placeholder:text-slate-400 focus:border-gold-600 focus:ring-2 focus:ring-gold-400/20 focus:outline-none transition-colors"
+                    />
+                  </div>
+                </div>
 
-        <div class="coverage-grid">
-          <div v-for="col in systemColumns" :key="col.domain" class="coverage-cell">
-            <span class="cell-domain">{{ col.domain }}</span>
-            <strong class="cell-brands mono-meta">{{ col.brands }}</strong>
-            <span class="cell-note">{{ col.note }}</span>
+                <div>
+                  <label for="hero-system" class="block text-[13px] font-medium text-slate-700 mb-1.5">
+                    Sistem yang dibutuhkan
+                  </label>
+                  <select
+                    id="hero-system"
+                    v-model="quickForm.system"
+                    class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-[14px] text-navy-900 focus:border-gold-600 focus:ring-2 focus:ring-gold-400/20 focus:outline-none transition-colors"
+                  >
+                    <option value="">Pilih jenis sistem</option>
+                    <option value="Fire alarm & deteksi dini">Fire alarm &amp; deteksi dini</option>
+                    <option value="Paket IP CCTV & VMS">Paket IP CCTV &amp; VMS</option>
+                    <option value="Access control & smart lock">Access control &amp; smart lock</option>
+                    <option value="Beberapa sistem sekaligus">Beberapa sistem sekaligus</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="hero-property" class="block text-[13px] font-medium text-slate-700 mb-1.5">
+                    Jenis lokasi
+                  </label>
+                  <select
+                    id="hero-property"
+                    v-model="quickForm.propertyType"
+                    class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white text-[14px] text-navy-900 focus:border-gold-600 focus:ring-2 focus:ring-gold-400/20 focus:outline-none transition-colors"
+                  >
+                    <option value="">Pilih jenis lokasi</option>
+                    <option value="Kantor & gedung bertingkat">Kantor &amp; gedung bertingkat</option>
+                    <option value="Pabrik, gudang & kawasan industri">Pabrik, gudang &amp; kawasan industri</option>
+                    <option value="Rumah tinggal, ruko & apartemen">Rumah tinggal, ruko &amp; apartemen</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn-brass w-full h-11 text-[14.5px] mt-1">
+                  Konsultasi via WhatsApp
+                </button>
+
+                <p class="pt-0.5 text-center text-[13px] text-slate-500">
+                  Lebih nyaman lewat email?
+                  <button
+                    type="button"
+                    class="font-medium text-gold-700 hover:text-navy-900 underline underline-offset-2 cursor-pointer ml-1"
+                    @click="submitConsultEmail"
+                  >
+                    Kirim ke sales@gsindonesia.com
+                  </button>
+                </p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.hero {
-  position: relative;
-  background: var(--bg-page);
-  padding-top: 64px;
-  padding-bottom: var(--space-12);
-}
-
-.hero-stage {
-  position: relative;
-  min-height: 540px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-.hero-scene {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hero-scene-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
-}
-
-.scene-fade-left {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    #f7f6f2 0%,
-    #f7f6f2 38%,
-    rgba(247, 246, 242, 0.88) 50%,
-    rgba(247, 246, 242, 0.22) 66%,
-    rgba(247, 246, 242, 0) 80%
-  );
-}
-
-.scene-fade-bottom {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    #f7f6f2 0%,
-    rgba(247, 246, 242, 0.72) 14%,
-    rgba(247, 246, 242, 0) 36%
-  );
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-16);
-}
-
-.hero-copy {
-  max-width: 580px;
-}
-
-.hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--gold-ink);
-  margin-bottom: var(--space-4);
-}
-
-.hero-copy h1 {
-  margin-bottom: var(--space-4);
-}
-
-.hero-sub {
-  font-size: 18px;
-  line-height: 28px;
-  color: var(--text-secondary);
-  max-width: 34rem;
-  margin-bottom: var(--space-6);
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-}
-
-/* Integrated Coverage Panel */
-.hero-coverage-wrap {
-  position: relative;
-  z-index: 2;
-  margin-top: -28px;
-}
-
-.coverage-panel {
-  background: var(--bg-card);
-  border: 1px solid var(--hairline);
-  border-top: 2px solid var(--gold-fill);
-  border-radius: var(--radius-xl);
-  padding: var(--space-2);
-  box-shadow: var(--shadow-float);
-}
-
-.coverage-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--hairline);
-}
-
-.coverage-title {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.coverage-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.coverage-cell {
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  border-right: 1px solid var(--hairline);
-}
-
-.coverage-cell:last-child {
-  border-right: none;
-}
-
-.cell-domain {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.cell-brands {
-  color: var(--accent);
-}
-
-.cell-note {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--text-muted);
-}
-
-@media (max-width: 960px) {
-  .hero-stage {
-    min-height: auto;
-    flex-direction: column-reverse;
-  }
-
-  .hero-scene {
-    position: relative;
-    width: calc(100% - 40px);
-    max-width: 720px;
-    aspect-ratio: 16 / 9;
-    margin: 0 auto var(--space-6);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--hairline);
-  }
-
-  .scene-fade-left,
-  .scene-fade-bottom {
-    display: none;
-  }
-
-  .hero-inner {
-    padding-top: var(--space-10);
-    padding-bottom: var(--space-6);
-  }
-
-  .hero-coverage-wrap {
-    margin-top: 0;
-  }
-
-  .coverage-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .coverage-cell:nth-child(2) {
-    border-right: none;
-  }
-
-  .coverage-cell:nth-child(1),
-  .coverage-cell:nth-child(2) {
-    border-bottom: 1px solid var(--hairline);
-  }
-}
-
-@media (max-width: 540px) {
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .coverage-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .coverage-cell {
-    border-right: none;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .coverage-cell:last-child {
-    border-bottom: none;
-  }
-}
-</style>

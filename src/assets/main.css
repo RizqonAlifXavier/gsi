@@ -1,334 +1,107 @@
-/* ===== PT Golden Solution Indonesia — Architectural Gold Tokens & Base Styles ===== */
-/* Structure and craft discipline inspired by unslop (CC BY 4.0) */
+@import "tailwindcss";
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@theme {
+  /* Brand Palette Harmonies Derived Directly from Official PT Golden Solution Indonesia Logo */
+  --color-navy-950: #0b101b;
+  --color-navy-900: #101827;
+  --color-navy-850: #152033;
+  --color-navy-800: #1c2940;
+  --color-navy-700: #273754;
+
+  --color-gold-50: #fdfaf2;
+  --color-gold-100: #f9f1dc;
+  --color-gold-200: #f0dfb2;
+  --color-gold-300: #e2c16b;
+  --color-gold-400: #d1a234;
+  --color-gold-500: #ba8b1e;
+  --color-gold-600: #9a7013;
+  --color-gold-700: #7d590d;
+
+  --color-ivory-50: #faf9f6;
+  --color-ivory-100: #f2efe8;
+  --color-ivory-200: #e5e0d5;
+
+  /* Clean Humanist Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Natural Soft Elevation */
+  --shadow-subtle: 0 2px 8px rgba(16, 24, 39, 0.04), 0 1px 2px rgba(16, 24, 39, 0.04);
+  --shadow-card-hover: 0 12px 28px rgba(16, 24, 39, 0.08), 0 2px 6px rgba(16, 24, 39, 0.04);
+  --shadow-panel: 0 18px 44px rgba(11, 16, 27, 0.16);
 }
 
-:root {
-  /* Light Warm Limestone-Slate Ramp (Architectural Security + Brushed Brass) */
-  --bg-page: #f7f6f2;
-  --bg-card: #ffffff;
-  --bg-raised: #efece6;
-  --text-primary: #111827;
-  --text-secondary: #4b5565;
-  --text-muted: #687082;
-  --hairline: rgba(17, 24, 39, 0.08);
-  --hairline-strong: rgba(17, 24, 39, 0.16);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
 
-  /* Dark Obsidian Ramp (Contrast Band & Footer) */
-  --dark-deep: #07080d;
-  --dark-page: #0b0d14;
-  --dark-card: #11141c;
-  --dark-raised: #1a1e28;
-  --dark-text-primary: #eef0f5;
-  --dark-text-secondary: #a3a9b8;
-  --dark-text-muted: #7a8296;
-  --dark-hairline: rgba(238, 240, 245, 0.09);
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory-50);
+    color: #3f4a5a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
 
-  /* Signature Brushed Champagne Gold Accent (WCAG AA Checked) */
-  --gold-ink: #8a6418;          /* 5.2:1+ on #ffffff and #f7f6f2 */
-  --gold-fill: #c69c43;         /* Satin brushed gold fill for dark text (#111827 = 7.4:1) */
-  --gold-fill-hover: #b88d34;
-  --gold-fill-border: #a67d26;
-  --gold-on-dark: #d4b26a;      /* 8.6:1 on dark #0b0d14 / #11141c */
-  --gold-hairline: rgba(166, 125, 38, 0.34);
-  --gold-hairline-dark: rgba(212, 178, 106, 0.28);
-  --gold-tint: rgba(198, 156, 67, 0.09);
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
 
-  /* Semantic Aliases */
-  --accent: var(--gold-ink);
-  --accent-hover: #705010;
-  --accent-on-dark: var(--gold-on-dark);
-
-  /* Semantic Status Colors */
-  --positive: #15803d;
-  --positive-soft: rgba(21, 128, 61, 0.1);
-  --negative: #dc2626;
-  --negative-soft: rgba(220, 38, 38, 0.08);
-
-  /* Typography */
-  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* Spacing Scale (strict 4px multiples) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-
-  --container-max: 1160px;
-
-  /* Nested Radii */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-
-  /* Neutral Depth */
-  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
-  --shadow-float: 0 8px 24px rgba(17, 24, 39, 0.08);
-
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
-  --dur-menu: 180ms;
-  --dur-enter: 350ms;
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Warm Burnished Gold Primary Button Matching Official Logo */
+  .btn-brass {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-400 px-5 font-semibold text-navy-950 transition-colors duration-200 cursor-pointer hover:bg-gold-300 active:scale-[0.985];
+  }
+
+  /* Clean Secondary Button on Light Surface */
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-5 font-medium text-navy-900 transition-colors duration-200 cursor-pointer hover:bg-ivory-50 hover:border-stone-400 active:scale-[0.985];
+  }
+
+  /* Crisp Dark Ink Button */
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 font-medium text-white transition-colors duration-200 cursor-pointer hover:bg-navy-800 active:scale-[0.985];
+  }
+
+  /* Soft Outline Button on Dark Surface */
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 font-medium text-white transition-colors duration-200 cursor-pointer hover:bg-white/12 hover:border-white/40 active:scale-[0.985];
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  background-color: var(--bg-page);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-/* Skip Link */
 .skip-link {
   position: fixed;
   top: -100px;
-  left: var(--space-4);
+  left: 16px;
   z-index: 2000;
-  background: var(--text-primary);
-  color: var(--bg-card);
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-md);
+  background: #101827;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 10px;
   font-weight: 500;
   font-size: 14px;
-  box-shadow: var(--shadow-float);
-  transition: top var(--dur-fast) var(--ease-out);
+  transition: top 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .skip-link:focus {
-  top: var(--space-4);
-  outline: 2px solid var(--gold-fill);
-  outline-offset: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--gold-ink);
-  outline-offset: 2px;
-}
-
-/* Typography Hierarchy */
-h1, h2, h3, h4 {
-  font-family: var(--font-sans);
-  color: var(--text-primary);
-  font-weight: 500;
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: clamp(36px, 4.4vw, 56px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-}
-
-h2 {
-  font-size: clamp(28px, 3vw, 36px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-h3 {
-  font-size: 18px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-p {
-  color: var(--text-secondary);
-  line-height: 1.65;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-ul, ol {
-  list-style: none;
-}
-
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-}
-
-button {
-  cursor: pointer;
+  top: 16px;
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
-}
-
-.mono-meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 400;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Container & Section Layout */
-.container {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 var(--space-6);
-}
-
-.section-block {
-  padding: var(--space-20) 0;
-}
-
-.section-header {
-  max-width: 740px;
-  margin-bottom: var(--space-10);
-}
-
-.section-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--gold-ink);
-  margin-bottom: var(--space-3);
-}
-
-.section-header h2 {
-  margin-bottom: var(--space-3);
-}
-
-.section-header p {
-  font-size: 16px;
-  color: var(--text-secondary);
-}
-
-/* Signature Detail: Precision Gold Dot (8px) */
-.sig-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold-fill);
-  flex-shrink: 0;
-}
-
-.sig-dot-live {
-  background: var(--positive);
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  height: 44px;
-  padding: 0 var(--space-5);
-  border-radius: var(--radius-md);
-  font-weight: 500;
-  font-size: 15px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn-primary {
-  background: var(--text-primary);
-  color: var(--bg-card);
-  border-color: rgba(212, 178, 106, 0.25);
-  box-shadow: inset 0 1px 0 rgba(232, 212, 162, 0.16);
-}
-
-.btn-primary:hover {
-  background: #1c2434;
-  border-color: var(--gold-fill);
-}
-
-.btn-gold {
-  background: linear-gradient(180deg, #cea64e 0%, #bf9439 100%);
-  color: #111827;
-  border-color: var(--gold-fill-border);
-  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.45), var(--shadow-sm);
-}
-
-.btn-gold:hover {
-  background: linear-gradient(180deg, #d5af5a 0%, #b88d34 100%);
-}
-
-.btn-secondary {
-  background: var(--bg-card);
-  color: var(--text-primary);
-  border-color: var(--hairline-strong);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-secondary:hover {
-  background: var(--bg-raised);
-  border-color: var(--gold-hairline);
-}
-
-.btn-sm {
-  height: 36px;
-  padding: 0 var(--space-4);
-  font-size: 14px;
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding: 0 var(--space-5);
-  }
-
-  .section-block {
-    padding: var(--space-16) 0;
-  }
-
-  .section-header {
-    margin-bottom: var(--space-8);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
