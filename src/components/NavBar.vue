@@ -4,16 +4,61 @@ import logoFullImg from '@/assets/logo-gsi-full.png'
 
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
+const activeSection = ref('beranda')
 
 const navLinks = [
-  { name: 'Beranda', href: '#beranda' },
-  { name: 'Layanan', href: '#layanan' },
-  { name: 'FAQ', href: '#faq' },
-  { name: 'Kontak', href: '#kontak' },
+  { id: 'beranda', name: 'Beranda', href: '#beranda' },
+  { id: 'layanan', name: 'Layanan', href: '#layanan' },
+  { id: 'faq', name: 'FAQ', href: '#faq' },
+  { id: 'kontak', name: 'Kontak', href: '#kontak' },
 ]
+
+let clickLockUntil = 0
+
+function updateActiveSection() {
+  if (performance.now() < clickLockUntil) return
+
+  const scrollY = window.scrollY
+  if (scrollY < 80) {
+    activeSection.value = 'beranda'
+    return
+  }
+
+  const docEl = document.documentElement
+  if (window.innerHeight + scrollY >= docEl.scrollHeight - 48) {
+    activeSection.value = 'kontak'
+    return
+  }
+
+  const activationOffset = 140
+  let current = 'beranda'
+  for (const link of navLinks) {
+    const el = document.getElementById(link.id)
+    if (!el) continue
+    if (el.getBoundingClientRect().top <= activationOffset) {
+      current = link.id
+    }
+  }
+  activeSection.value = current
+}
 
 function handleScroll() {
   isScrolled.value = window.scrollY > 12
+  updateActiveSection()
+}
+
+function syncFromHash() {
+  const hash = window.location.hash.replace('#', '')
+  if (navLinks.some((link) => link.id === hash)) {
+    activeSection.value = hash
+    clickLockUntil = performance.now() + 650
+  }
+}
+
+function selectSection(id: string) {
+  activeSection.value = id
+  clickLockUntil = performance.now() + 650
+  closeMobileMenu()
 }
 
 function handleKeydown(e: KeyboardEvent) {
@@ -31,12 +76,16 @@ function closeMobileMenu() {
 }
 
 onMounted(() => {
+  handleScroll()
+  syncFromHash()
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('hashchange', syncFromHash)
   window.addEventListener('keydown', handleKeydown)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('hashchange', syncFromHash)
   window.removeEventListener('keydown', handleKeydown)
 })
 </script>
@@ -50,7 +99,7 @@ onUnmounted(() => {
       <a
         href="#beranda"
         class="inline-flex items-center shrink-0 py-1"
-        @click="closeMobileMenu"
+        @click="selectSection('beranda')"
         title="PT Golden Solution Indonesia"
       >
         <img
@@ -63,10 +112,17 @@ onUnmounted(() => {
       </a>
 
       <ul class="hidden md:flex items-center gap-1.5">
-        <li v-for="link in navLinks" :key="link.name">
+        <li v-for="link in navLinks" :key="link.id">
           <a
             :href="link.href"
-            class="inline-flex items-center h-9 px-3.5 rounded-md text-[14.5px] font-medium text-ink-600 hover:text-ink-900 hover:bg-ivory-50 transition-colors"
+            class="inline-flex items-center h-9 px-3.5 rounded-md text-[14.5px] transition-colors duration-150"
+            :class="
+              activeSection === link.id
+                ? 'bg-gold-100/75 text-gold-700 font-semibold ring-1 ring-inset ring-gold-400/35'
+                : 'font-medium text-ink-600 hover:text-ink-900 hover:bg-ivory-50'
+            "
+            :aria-current="activeSection === link.id ? 'location' : undefined"
+            @click="selectSection(link.id)"
           >
             {{ link.name }}
           </a>
@@ -86,6 +142,7 @@ onUnmounted(() => {
         <a
           href="#kontak"
           class="btn-ink h-10 px-5 text-[14px]"
+          @click="selectSection('kontak')"
         >
           Konsultasi
         </a>
@@ -121,11 +178,17 @@ onUnmounted(() => {
     >
       <div class="container-site py-4 flex flex-col gap-3">
         <ul class="flex flex-col gap-1">
-          <li v-for="link in navLinks" :key="link.name">
+          <li v-for="link in navLinks" :key="link.id">
             <a
               :href="link.href"
-              class="flex items-center h-11 px-3 rounded-lg text-[15px] font-medium text-ink-900 hover:bg-ivory-50 transition-colors"
-              @click="closeMobileMenu"
+              class="flex items-center h-11 px-3 rounded-lg text-[15px] transition-colors"
+              :class="
+                activeSection === link.id
+                  ? 'bg-gold-100/75 text-gold-700 font-semibold ring-1 ring-inset ring-gold-400/35'
+                  : 'font-medium text-ink-900 hover:bg-ivory-50'
+              "
+              :aria-current="activeSection === link.id ? 'location' : undefined"
+              @click="selectSection(link.id)"
             >
               {{ link.name }}
             </a>
@@ -151,7 +214,7 @@ onUnmounted(() => {
         <a
           href="#kontak"
           class="btn-ink h-11 w-full text-[14px] mt-1"
-          @click="closeMobileMenu"
+          @click="selectSection('kontak')"
         >
           Konsultasi produk
         </a>
