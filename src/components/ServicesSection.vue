@@ -1,167 +1,268 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
 import kitFireAlarmImg from '@/assets/kit-fire-alarm.jpg'
 import kitCctvImg from '@/assets/kit-cctv-system.jpg'
 import kitAccessLockImg from '@/assets/kit-access-lock.jpg'
 
-interface CoreSystem {
+const emit = defineEmits<{
+  (e: 'select-service', serviceName: string): void
+}>()
+
+interface SecuritySystem {
   id: string
+  shortLabel: string
   category: string
   title: string
   summary: string
+  serviceValue: string
+  ctaLabel: string
   image: string
   imageAlt: string
   dark?: boolean
-  highlights: string[]
-  ctaLabel: string
-  ctaHref: string
+  specs: Array<{ label: string; detail: string }>
 }
 
-const coreSystems: CoreSystem[] = [
-  {
-    id: 'fire-alarm',
-    category: 'Proteksi kebakaran',
-    title: 'Fire alarm & deteksi dini',
-    summary: 'Peringatan dini asap dan panas untuk keselamatan penghuni gedung, kantor, serta area gudang.',
-    image: kitFireAlarmImg,
-    imageAlt: 'Panel kontrol fire alarm, detektor asap, detektor panas, dan manual call point',
-    highlights: [
-      'Sistem conventional dan addressable multi-zona',
-      'Detektor asap serta sensor panas sesuai tipe ruangan',
-      'Pemasangan panel zonasi hingga uji fungsi menyeluruh',
-    ],
-    ctaLabel: 'Konsultasi fire alarm',
-    ctaHref: '#kontak',
-  },
+const systems: SecuritySystem[] = [
   {
     id: 'cctv-vms',
+    shortLabel: 'IP CCTV & VMS',
     category: 'Pengawasan terpusat',
     title: 'Paket IP CCTV & VMS',
-    summary: 'Pemantauan jernih siang dan malam dari skala hunian hingga kontrol ratusan kamera industri.',
+    summary:
+      'Sistem pengawasan kamera beresolusi tinggi dengan pengelolaan rekaman terpusat untuk memantau area dalam maupun luar ruangan secara jernih sepanjang hari.',
+    serviceValue: 'Paket IP CCTV & VMS',
+    ctaLabel: 'Konsultasi CCTV & VMS',
     image: kitCctvImg,
     imageAlt: 'Kamera IP dome, bullet, NVR, dan monitor pengawasan multi-kamera',
     dark: true,
-    highlights: [
-      'Kamera IP 4K, thermal, dan unit tahan cuaca untuk indoor maupun outdoor',
-      'Pengelolaan rekaman multi-kamera terpusat lewat NVR maupun VMS',
-      'Akses pantauan jarak jauh dari ruang kontrol maupun ponsel',
+    specs: [
+      { label: 'Jenis kamera', detail: 'Kamera IP 4K, thermal, dan unit tahan cuaca indoor/outdoor' },
+      { label: 'Penyimpanan', detail: 'Pengelolaan rekaman terpusat melalui NVR maupun VMS' },
+      { label: 'Akses pantau', detail: 'Tersedia untuk ruang kontrol gedung serta aplikasi ponsel' },
     ],
-    ctaLabel: 'Konsultasi CCTV & VMS',
-    ctaHref: '#kontak',
+  },
+  {
+    id: 'fire-alarm',
+    shortLabel: 'Fire alarm',
+    category: 'Proteksi kebakaran',
+    title: 'Fire alarm & deteksi dini',
+    summary:
+      'Deteksi awal asap dan kenaikan suhu untuk memberikan peringatan cepat sekaligus mendukung prosedur keselamatan penghuni gedung, kantor, serta gudang.',
+    serviceValue: 'Fire alarm & deteksi dini',
+    ctaLabel: 'Konsultasi fire alarm',
+    image: kitFireAlarmImg,
+    imageAlt: 'Panel kontrol fire alarm, detektor asap, detektor panas, dan manual call point',
+    specs: [
+      { label: 'Arsitektur', detail: 'Sistem conventional maupun addressable multi-zona' },
+      { label: 'Sensor deteksi', detail: 'Detektor asap optik dan sensor panas sesuai fungsi ruangan' },
+      { label: 'Pengujian', detail: 'Pemasangan panel zonasi lengkap hingga uji fungsi menyeluruh' },
+    ],
   },
   {
     id: 'access-control',
+    shortLabel: 'Access control',
     category: 'Kontrol pintu & akses',
     title: 'Access control & smart lock',
-    summary: 'Atur hak masuk ruangan, lobi, lift, dan pintu utama dengan praktis tanpa bergantung pada anak kunci.',
+    summary:
+      'Pengaturan hak masuk ruangan, gerbang lobi, dan lift tanpa bergantung pada anak kunci konvensional, lengkap dengan pencatatan riwayat akses.',
+    serviceValue: 'Access control & smart lock',
+    ctaLabel: 'Konsultasi access control',
     image: kitAccessLockImg,
     imageAlt: 'Smart digital door lock biometrik, terminal RFID, magnetic lock, dan turnstile lobi',
-    highlights: [
-      'Kartu RFID, sidik jari, pengenalan wajah, dan akses ponsel',
-      'Integrasi kontrol akses pintu, gerbang lobi, serta lift gedung',
-      'Smart digital door lock untuk rumah, apartemen, dan kantor',
+    specs: [
+      { label: 'Metode akses', detail: 'Kartu RFID, sidik jari, pengenalan wajah, dan kredensial ponsel' },
+      { label: 'Integrasi gedung', detail: 'Terhubung ke pintu ruangan, turnstile lobi, serta kontrol lift' },
+      { label: 'Hunian & kantor', detail: 'Smart digital door lock untuk rumah, apartemen, dan ruang pimpinan' },
     ],
-    ctaLabel: 'Konsultasi access control',
-    ctaHref: '#kontak',
   },
 ]
+
+const activeId = ref<string>('cctv-vms')
+
+const activeSystem = computed(() => {
+  return systems.find((s) => s.id === activeId.value) ?? systems[0]!
+})
+
+function handleInquire(serviceValue: string) {
+  emit('select-service', serviceValue)
+  const el = document.getElementById('kontak')
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' })
+  }
+}
 </script>
 
 <template>
-  <section id="layanan" class="bg-ivory-50 py-18 lg:py-24 border-b border-stone-200/80" aria-label="Sistem utama dan paket instalasi PT Golden Solution Indonesia">
+  <section id="layanan" class="bg-ivory-50 py-20 lg:py-24 border-y border-line-light" aria-label="Sistem keamanan utama PT Golden Solution Indonesia">
     <div class="container-site">
-      <!-- Asymmetric Editorial Header (Natural & Breathing) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
-        <div class="lg:col-span-6">
-          <p class="text-[13.5px] font-semibold text-gold-700">Layanan &amp; sistem keamanan</p>
-          <h2 class="mt-2 text-[28px] sm:text-[36px] font-semibold tracking-[-0.025em] text-navy-900 leading-[1.15]">
-            Sistem utama dan paket instalasi
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="text-[13.5px] font-medium text-gold-700">Layanan &amp; sistem utama</p>
+          <h2 class="mt-2 text-[28px] sm:text-[36px] font-semibold tracking-[-0.025em] text-ink-900 leading-[1.15]">
+            Tiga sistem inti untuk perlindungan menyeluruh
           </h2>
         </div>
-        <p class="lg:col-span-6 text-[15.5px] leading-relaxed text-slate-600 lg:max-w-lg lg:justify-self-end">
-          Setiap paket mencakup pengadaan unit jalur resmi, pemetaan titik pemasangan di lokasi, hingga panduan pemakaian bagi tim Anda.
-        </p>
+
+        <!-- Crisp Architectural Segmented Control (Nested Radii: 10px Outer -> 7px Inner) -->
+        <div
+          class="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-[10px] bg-white border border-line-light shadow-[var(--shadow-subtle)] w-full sm:w-auto"
+          role="tablist"
+          aria-label="Pilih sistem keamanan"
+        >
+          <button
+            v-for="sys in systems"
+            :key="sys.id"
+            :id="'tab-' + sys.id"
+            type="button"
+            role="tab"
+            :aria-selected="activeId === sys.id"
+            :aria-controls="'panel-' + sys.id"
+            class="h-9 px-2 sm:px-4 rounded-[7px] text-[12px] sm:text-[13.5px] font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap text-center truncate"
+            :class="
+              activeId === sys.id
+                ? 'bg-ink-900 text-white'
+                : 'text-ink-600 hover:text-ink-900 hover:bg-ivory-50'
+            "
+            @click="activeId = sys.id"
+          >
+            {{ sys.shortLabel }}
+          </button>
+        </div>
       </div>
 
-      <!-- 3-Column Visual Product Showcases -->
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-        <article
-          v-for="sys in coreSystems"
-          :key="sys.id"
-          class="rounded-2xl p-6 sm:p-7 flex flex-col transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5"
-          :class="
-            sys.dark
-              ? 'bg-[#0f172a] text-white border border-white/10 shadow-[0_14px_36px_rgba(11,16,27,0.22)]'
-              : 'bg-white text-navy-900 border border-stone-200/90 shadow-[var(--shadow-subtle)] hover:shadow-[var(--shadow-card-hover)] hover:border-stone-300'
-          "
-        >
-          <!-- Visual Leads Directly (No Stiff Table Header Strip) -->
+      <!-- Hardware Showcase Stage -->
+      <div
+        :id="'panel-' + activeSystem.id"
+        role="tabpanel"
+        :aria-labelledby="'tab-' + activeSystem.id"
+        class="mt-8 rounded-2xl overflow-hidden border transition-colors duration-200"
+        :class="
+          activeSystem.dark
+            ? 'bg-navy-900 border-white/10 text-white'
+            : 'bg-white border-line-light text-ink-900 shadow-[var(--shadow-subtle)]'
+        "
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
           <div
-            class="relative mb-6 overflow-hidden aspect-[4/3] flex items-center justify-center rounded-xl"
-            :class="sys.dark ? 'bg-[#0f172a]' : 'bg-white'"
+            class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex items-center justify-center"
+            :class="activeSystem.dark ? 'bg-navy-900' : 'bg-white'"
           >
-            <img
-              :src="sys.image"
-              :alt="sys.imageAlt"
-              class="w-full h-full object-cover"
-              :class="sys.dark ? 'dark-kit-blend' : ''"
-              loading="lazy"
-              decoding="async"
-            />
+            <div class="w-full max-w-[460px] aspect-[4/3] overflow-hidden rounded-xl flex items-center justify-center">
+              <img
+                :key="activeSystem.id"
+                :src="activeSystem.image"
+                :alt="activeSystem.imageAlt"
+                class="w-full h-full object-cover"
+                :class="activeSystem.dark ? 'dark-kit-blend' : ''"
+                decoding="async"
+              />
+            </div>
           </div>
 
-          <p class="text-[13px] font-medium" :class="sys.dark ? 'text-gold-300' : 'text-gold-700'">
-            {{ sys.category }}
-          </p>
+          <div
+            class="lg:col-span-6 p-7 sm:p-10 lg:p-12 lg:border-l"
+            :class="activeSystem.dark ? 'border-white/10' : 'border-line-light'"
+          >
+            <p
+              class="text-[13.5px] font-medium"
+              :class="activeSystem.dark ? 'text-gold-300' : 'text-gold-700'"
+            >
+              {{ activeSystem.category }}
+            </p>
 
-          <h3
-            class="mt-1.5 text-[20px] font-semibold tracking-[-0.015em] leading-snug"
-            :class="sys.dark ? 'text-white' : 'text-navy-900'"
+            <h3
+              class="mt-2 text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] leading-[1.15]"
+              :class="activeSystem.dark ? 'text-white' : 'text-ink-900'"
+            >
+              {{ activeSystem.title }}
+            </h3>
+
+            <p
+              class="mt-3 text-[15.5px] leading-[1.68]"
+              :class="activeSystem.dark ? 'text-[#b8bcc6]' : 'text-ink-600'"
+            >
+              {{ activeSystem.summary }}
+            </p>
+
+            <dl
+              class="mt-6 border-t divide-y"
+              :class="activeSystem.dark ? 'border-white/10 divide-white/10' : 'border-line-light divide-line-light'"
+            >
+              <div
+                v-for="spec in activeSystem.specs"
+                :key="spec.label"
+                class="py-3.5 grid grid-cols-1 sm:grid-cols-[132px_1fr] gap-1 sm:gap-4 text-[14px] leading-snug"
+              >
+                <dt
+                  class="font-medium"
+                  :class="activeSystem.dark ? 'text-[#a6abb8]' : 'text-ink-500'"
+                >
+                  {{ spec.label }}
+                </dt>
+                <dd :class="activeSystem.dark ? 'text-[#eef0f4]' : 'text-ink-900'">
+                  {{ spec.detail }}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-7 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                class="h-11 px-5 text-[14px]"
+                :class="activeSystem.dark ? 'btn-brass' : 'btn-ink'"
+                @click="handleInquire(activeSystem.serviceValue)"
+              >
+                {{ activeSystem.ctaLabel }}
+              </button>
+              <a
+                href="tel:+622126055968"
+                class="inline-flex items-center gap-2 text-[14px] font-medium transition-colors tabular"
+                :class="activeSystem.dark ? 'text-[#c8ccd6] hover:text-white' : 'text-ink-600 hover:text-ink-900'"
+              >
+                <svg
+                  class="w-4 h-4 shrink-0"
+                  :class="activeSystem.dark ? 'text-gold-300' : 'text-ink-500'"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Hubungi (021) 26055968</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Open 3-Column Selector Bar (No Boxes, No Pill Dots, No Synthetic Numbers) -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <button
+          v-for="sys in systems"
+          :key="'idx-' + sys.id"
+          type="button"
+          class="text-left pt-4 border-t-2 transition-colors duration-150 cursor-pointer"
+          :class="
+            activeId === sys.id
+              ? 'border-gold-500'
+              : 'border-line-light hover:border-line-control'
+          "
+          @click="activeId = sys.id"
+        >
+          <p
+            class="text-[15.5px] font-semibold transition-colors"
+            :class="activeId === sys.id ? 'text-ink-900' : 'text-ink-600'"
           >
             {{ sys.title }}
-          </h3>
-
-          <p
-            class="mt-2 text-[14.5px] leading-relaxed"
-            :class="sys.dark ? 'text-slate-300' : 'text-slate-600'"
-          >
-            {{ sys.summary }}
           </p>
-
-          <ul
-            class="mt-5 pt-5 mb-7 space-y-2.5 flex-1 border-t"
-            :class="sys.dark ? 'border-white/10' : 'border-stone-100'"
-          >
-            <li
-              v-for="item in sys.highlights"
-              :key="item"
-              class="flex items-start gap-2.5 text-[14px] leading-snug"
-              :class="sys.dark ? 'text-slate-200' : 'text-slate-600'"
-            >
-              <svg
-                class="w-4 h-4 mt-0.5 shrink-0"
-                :class="sys.dark ? 'text-gold-400' : 'text-gold-600'"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              <span>{{ item }}</span>
-            </li>
-          </ul>
-
-          <a
-            :href="sys.ctaHref"
-            class="h-11 w-full text-[14px]"
-            :class="sys.dark ? 'btn-brass' : 'btn-outline-light'"
-          >
-            {{ sys.ctaLabel }}
-          </a>
-        </article>
+          <p class="mt-1 text-[13.5px] text-ink-500 leading-snug">
+            {{ sys.category }}
+          </p>
+        </button>
       </div>
     </div>
   </section>
@@ -169,7 +270,13 @@ const coreSystems: CoreSystem[] = [
 
 <style scoped>
 .dark-kit-blend {
-  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 52%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 84% at 50% 52%, #000 62%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
 }
 </style>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
 import ServicesSection from './components/ServicesSection.vue'
@@ -7,6 +8,12 @@ import ContactSection from './components/ContactSection.vue'
 import FooterSection from './components/FooterSection.vue'
 import WhatsAppFloat from './components/WhatsAppFloat.vue'
 import EmailFloat from './components/EmailFloat.vue'
+
+const selectedService = ref('')
+
+function handleSelectService(serviceName: string) {
+  selectedService.value = serviceName
+}
 </script>
 
 <template>
@@ -15,9 +22,9 @@ import EmailFloat from './components/EmailFloat.vue'
     <NavBar />
     <main id="main-content">
       <HeroSection />
-      <ServicesSection />
+      <ServicesSection @select-service="handleSelectService" />
       <FaqSection />
-      <ContactSection />
+      <ContactSection :preselected-service="selectedService" />
     </main>
     <FooterSection />
     <EmailFloat />

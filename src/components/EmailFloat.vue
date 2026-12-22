@@ -99,17 +99,17 @@ async function copyTemplate() {
 
 <template>
   <div>
-    <!-- Soft Pill Floating Email Button -->
+    <!-- Floating Email Action -->
     <button
       ref="triggerBtnRef"
       type="button"
-      class="fixed bottom-[68px] sm:bottom-[72px] right-4 sm:right-5 z-40 w-11 h-11 sm:w-auto sm:h-10 sm:px-4 rounded-full bg-white border border-stone-300 text-navy-900 hover:bg-ivory-50 hover:border-stone-400 inline-flex items-center justify-center gap-2 text-[13.5px] font-medium shadow-[0_8px_24px_rgba(16,24,39,0.12)] transition-colors cursor-pointer"
+      class="fixed bottom-[68px] sm:bottom-[72px] right-4 sm:right-5 z-40 w-11 h-11 sm:w-auto sm:h-10 sm:px-4 rounded-full bg-white border border-line-control text-ink-900 hover:bg-ivory-50 hover:border-ink-500/50 inline-flex items-center justify-center gap-2 text-[13.5px] font-medium shadow-[var(--shadow-panel)] transition-colors cursor-pointer"
       @click="toggleModal"
       aria-label="Kirim email atau salin template konsultasi produk"
       :aria-expanded="isOpen"
       aria-haspopup="dialog"
     >
-      <svg class="w-[18px] h-[18px] sm:w-4 sm:h-4 text-gold-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="w-[18px] h-[18px] sm:w-4 sm:h-4 text-ink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
         <polyline points="22,6 12,13 2,6"/>
       </svg>
@@ -119,31 +119,31 @@ async function copyTemplate() {
     <!-- Backdrop -->
     <div
       v-if="isOpen"
-      class="fixed inset-0 bg-navy-950/60 z-50"
+      class="fixed inset-0 bg-ink-950/55 z-50"
       @click="closeModal"
     ></div>
 
     <!-- Email Template Modal -->
     <div
       v-if="isOpen"
-      class="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[468px] max-h-[calc(100vh-32px)] bg-white rounded-2xl shadow-[var(--shadow-panel)] border border-stone-200 z-50 flex flex-col overflow-hidden"
+      class="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 sm:w-[468px] max-h-[calc(100vh-32px)] bg-white rounded-2xl shadow-[var(--shadow-panel)] border border-line-light z-50 flex flex-col overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="email-dialog-title"
     >
-      <div class="flex items-center justify-between gap-3 px-5 py-4 bg-ivory-50 border-b border-slate-200">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 bg-ivory-50 border-b border-line-light">
         <div>
-          <h3 id="email-dialog-title" class="text-[16px] font-semibold text-navy-900">
+          <h3 id="email-dialog-title" class="text-[16px] font-semibold text-ink-900">
             Kirim email konsultasi produk
           </h3>
-          <p class="text-[13px] text-slate-500 mt-0.5">
+          <p class="text-[13px] text-ink-500 mt-0.5">
             Pilih aplikasi email atau salin format pesan resmi
           </p>
         </div>
         <button
           ref="closeBtnRef"
           type="button"
-          class="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-navy-900 hover:bg-ivory-50 flex items-center justify-center cursor-pointer transition-colors"
+          class="w-9 h-9 rounded-lg border border-line-control bg-white text-ink-600 hover:text-ink-900 hover:bg-ivory-50 flex items-center justify-center cursor-pointer transition-colors"
           @click="closeModal"
           aria-label="Tutup dialog email"
         >
@@ -154,18 +154,18 @@ async function copyTemplate() {
         </button>
       </div>
 
-      <div class="px-5 py-3.5 border-b border-slate-200 space-y-1.5 text-[13px]">
+      <div class="px-5 py-3.5 border-b border-line-light space-y-1.5 text-[13px]">
         <div class="flex items-baseline gap-3">
-          <span class="text-slate-500 w-14 shrink-0">Kepada</span>
-          <span class="font-mono text-[12.5px] text-navy-900">{{ emailTo }}</span>
+          <span class="text-ink-500 w-14 shrink-0">Kepada</span>
+          <span class="font-medium text-ink-900">{{ emailTo }}</span>
         </div>
         <div class="flex items-baseline gap-3">
-          <span class="text-slate-500 w-14 shrink-0">CC</span>
-          <span class="font-mono text-[12.5px] text-navy-900">{{ emailCc }}</span>
+          <span class="text-ink-500 w-14 shrink-0">CC</span>
+          <span class="font-medium text-ink-900">{{ emailCc }}</span>
         </div>
         <div class="flex items-baseline gap-3 min-w-0">
-          <span class="text-slate-500 w-14 shrink-0">Subjek</span>
-          <span class="text-slate-700 truncate">{{ emailSubject }}</span>
+          <span class="text-ink-500 w-14 shrink-0">Subjek</span>
+          <span class="text-ink-600 truncate">{{ emailSubject }}</span>
         </div>
       </div>
 
@@ -177,7 +177,7 @@ async function copyTemplate() {
           :href="gmailWebUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-brass h-10 text-[13.5px]"
+          class="btn-outline-light h-10 text-[13.5px]"
           @click="closeModal"
         >
           Gmail web
@@ -188,7 +188,7 @@ async function copyTemplate() {
           :class="
             copied
               ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
-              : 'border-slate-300 bg-white text-navy-900 hover:bg-ivory-50'
+              : 'border-line-control bg-ivory-50 text-ink-900 hover:bg-ivory-100'
           "
           @click="copyTemplate"
         >
@@ -197,10 +197,10 @@ async function copyTemplate() {
       </div>
 
       <div class="px-5 pb-5 overflow-y-auto flex-1">
-        <div class="text-[12px] font-medium text-slate-500 mb-2">
+        <div class="text-[12px] font-medium text-ink-500 mb-2">
           Pratinjau isi email
         </div>
-        <pre class="rounded-lg bg-ivory-50 border border-slate-200 p-3 font-mono text-[12px] leading-relaxed text-slate-700 whitespace-pre-wrap break-words max-h-[190px] overflow-y-auto">{{ emailBodyTemplate }}</pre>
+        <pre class="rounded-lg bg-ivory-50 border border-line-light p-3.5 font-sans text-[12.5px] leading-relaxed text-ink-800 whitespace-pre-wrap break-words max-h-[190px] overflow-y-auto">{{ emailBodyTemplate }}</pre>
       </div>
     </div>
   </div>

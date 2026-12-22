@@ -43,11 +43,10 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md border-b transition-[border-color,box-shadow] duration-200"
-    :class="isScrolled ? 'border-stone-200 shadow-[0_4px_20px_rgba(16,24,39,0.06)]' : 'border-stone-200/75'"
+    class="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md border-b transition-[border-color,box-shadow] duration-150"
+    :class="isScrolled ? 'border-line-light shadow-[0_2px_12px_rgba(12,14,19,0.05)]' : 'border-line-light/80'"
   >
-    <nav class="container-site h-[72px] flex items-center justify-between gap-6" aria-label="Navigasi utama">
-      <!-- Official Full Company Logo -->
+    <nav class="container-site h-[74px] flex items-center justify-between gap-6" aria-label="Navigasi utama">
       <a
         href="#beranda"
         class="inline-flex items-center shrink-0 py-1"
@@ -63,43 +62,49 @@ onUnmounted(() => {
         />
       </a>
 
-      <!-- Desktop Navigation -->
-      <ul class="hidden md:flex items-center gap-1">
+      <ul class="hidden md:flex items-center gap-1.5">
         <li v-for="link in navLinks" :key="link.name">
           <a
             :href="link.href"
-            class="inline-flex items-center h-10 px-4 rounded-full text-[14.5px] font-medium text-slate-600 hover:text-navy-900 hover:bg-ivory-100 transition-colors"
+            class="inline-flex items-center h-9 px-3.5 rounded-md text-[14.5px] font-medium text-ink-600 hover:text-ink-900 hover:bg-ivory-50 transition-colors"
           >
             {{ link.name }}
           </a>
         </li>
       </ul>
 
-      <!-- Desktop Action -->
-      <div class="hidden md:flex items-center">
+      <div class="hidden md:flex items-center gap-5">
         <a
-          href="#konsultasi"
-          class="inline-flex items-center justify-center h-10 px-5 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-[14px] font-medium transition-colors"
+          href="tel:+622126055968"
+          class="hidden lg:inline-flex items-center gap-2 text-[14px] font-medium text-ink-600 hover:text-ink-900 transition-colors tabular"
+        >
+          <svg class="w-4 h-4 text-ink-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>(021) 26055968</span>
+        </a>
+        <a
+          href="#kontak"
+          class="btn-ink h-10 px-5 text-[14px]"
         >
           Konsultasi
         </a>
       </div>
 
-      <!-- Mobile Menu Button -->
       <button
         type="button"
-        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-stone-200 bg-ivory-50 text-navy-900 hover:bg-ivory-100 transition-colors cursor-pointer"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line-control bg-white text-ink-900 hover:bg-ivory-50 transition-colors cursor-pointer"
         @click="toggleMobileMenu"
         :aria-expanded="isMobileMenuOpen"
         aria-controls="mobile-nav-drawer"
         :aria-label="isMobileMenuOpen ? 'Tutup menu' : 'Buka menu'"
       >
-        <svg v-if="!isMobileMenuOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg v-if="!isMobileMenuOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"/>
           <line x1="3" y1="12" x2="21" y2="12"/>
           <line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
-        <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"/>
           <line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
@@ -110,7 +115,7 @@ onUnmounted(() => {
     <div
       v-if="isMobileMenuOpen"
       id="mobile-nav-drawer"
-      class="md:hidden bg-white border-t border-stone-200 shadow-lg"
+      class="md:hidden bg-white border-t border-line-light shadow-lg"
       role="region"
       aria-label="Menu navigasi mobile"
     >
@@ -119,7 +124,7 @@ onUnmounted(() => {
           <li v-for="link in navLinks" :key="link.name">
             <a
               :href="link.href"
-              class="flex items-center h-11 px-3.5 rounded-xl text-[15px] font-medium text-navy-900 hover:bg-ivory-100 transition-colors"
+              class="flex items-center h-11 px-3 rounded-lg text-[15px] font-medium text-ink-900 hover:bg-ivory-50 transition-colors"
               @click="closeMobileMenu"
             >
               {{ link.name }}
@@ -127,13 +132,24 @@ onUnmounted(() => {
           </li>
         </ul>
 
-        <div class="pt-3 border-t border-stone-200 flex flex-col gap-1.5 text-[13.5px] text-slate-600 px-1">
-          <a href="tel:+622126055968" class="hover:text-navy-900 tabular">(021) 26055968</a>
-          <a href="mailto:sales@gsindonesia.com" class="hover:text-navy-900">sales@gsindonesia.com</a>
+        <div class="pt-3 border-t border-line-light flex flex-col gap-2.5 text-[13.5px] text-ink-600 px-1">
+          <a href="tel:+622126055968" class="inline-flex items-center gap-2.5 hover:text-ink-900 tabular">
+            <svg class="w-4 h-4 text-ink-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>(021) 26055968</span>
+          </a>
+          <a href="mailto:sales@gsindonesia.com" class="inline-flex items-center gap-2.5 hover:text-ink-900">
+            <svg class="w-4 h-4 text-ink-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span>sales@gsindonesia.com</span>
+          </a>
         </div>
 
         <a
-          href="#konsultasi"
+          href="#kontak"
           class="btn-ink h-11 w-full text-[14px] mt-1"
           @click="closeMobileMenu"
         >
